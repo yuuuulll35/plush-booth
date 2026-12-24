@@ -741,7 +741,7 @@ function haloTex(){
 const irisR=d=>d.irisR===undefined?d.iris:d.irisR,IRIS_ON=['dot','button','flat','wide','angry','wink'];
 function stain(m){
   const u=m.userData.iris={k:{value:new THREE.Vector2()},c:{value:[new THREE.Color(),new THREE.Color()]}};
-  m.onBeforeCompile=s=>{s.uniforms.uIris=u.c;s.uniforms.uIrisOn=u.k;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uIris[2];uniform vec2 uIrisOn;').replace('#include <map_fragment>','#include <map_fragment>\nfloat eyeSide=step(.5,vMapUv.x);\ndiffuseColor.rgb=mix(diffuseColor.rgb,mix(uIris[0],uIris[1],eyeSide),mix(uIrisOn.x,uIrisOn.y,eyeSide)*(1.-smoothstep(.12,.5,max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b)))));')};
+  m.onBeforeCompile=s=>{s.uniforms.uIris=u.c;s.uniforms.uIrisOn=u.k;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uIris[2];uniform vec2 uIrisOn;').replace('#include <map_fragment>','#include <map_fragment>\nfloat eyeSide=step(.5,vMapUv.x);\ndiffuseColor.rgb=mix(diffuseColor.rgb,mix(uIris[0],uIris[1],eyeSide),mix(uIrisOn.x,uIrisOn.y,eyeSide));')};
 }
 const veins={},VEIN=[[[-.065,.082],[-.047,.034],[-.092,-.012]],[[-.006,.1],[.02,.051],[.076,.038]],[[.092,-.003],[.056,-.029],[.075,-.078]],[[-.065,-.056],[-.009,-.054],[.027,-.098]]];
 function veinOf(a){
