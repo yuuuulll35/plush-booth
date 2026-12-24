@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Plush Booth</title>
+<meta name="description" content="말랑한 동물 인형을 꾸미고 친구들과 네컷 사진을 찍어 보세요. 옷과 소품, 포즈와 표정까지 마음대로 고를 수 있어요.">
+<link rel="canonical" href="https://yuuuulll35.github.io/plush-booth/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plush Booth">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://yuuuulll35.github.io/plush-booth/">
+<meta property="og:title" content="Plush Booth">
+<meta property="og:description" content="말랑한 동물 인형을 꾸미고 친구들과 네컷 사진을 찍어 보세요. 옷과 소품, 포즈와 표정까지 마음대로 고를 수 있어요.">
+<meta property="og:image" content="https://yuuuulll35.github.io/plush-booth/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="예쁘게 꾸민 동물 인형들이 찍은 네컷 사진">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="말랑한 3D 동물 인형을 꾸미고 네컷 사진을 찍는 캐릭터 메이커. 동물, 털색, 눈, 옷, 장식을 고르고 컷마다 포즈와 표정을 정해 촬영한 뒤, 프레임 색과 문구를 넣은 인생네컷 이미지를 저장한다. 커튼이 달린 사진 부스 모양.">
+<meta name="theme-color" content="#fbdfe3">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap" media="print" onload="this.media='all'">
+<style>
+/*CSS*/
+</style>
+<link rel="preload" as="image" href="models/thumbs.webp">
+</head>
+<body data-step="intro">
+<div class="app">
+<header><h1>Plush Booth</h1>
+<nav id="steps" aria-label="단계"><button data-s="dress"><i>1</i>꾸미기</button><button data-s="shoot"><i>2</i>촬영</button><button data-s="strip"><i>3</i><span id="last">네컷</span></button></nav></header>
+<main class="stage" id="stage">
+  <div class="view" id="view"><canvas id="cv" aria-label="꾸민 인형. 끌면 돌아가고 누르면 골라져요."></canvas>
+    <div class="count" id="count" aria-live="assertive"></div><div class="flash" id="flash"></div>
+    <p class="hint" id="hint" role="status" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.500V5a1.700 1.700 0 0 1 3.400 0v5.500l4.700 1a2.400 2.400 0 0 1 1.900 2.700l-.6 3.800a3.600 3.600 0 0 1-3.600 3h-2.500a4 4 0 0 1-3.200-1.600L5.400 14.700a1.500 1.500 0 0 1 2.300-1.900z" fill="currentColor"/></svg>얼굴에 붙은 장식은 끌어서 옮길 수 있어요</p>
+    <div class="fronts"><button class="front" id="front" hidden>정면으로</button><button class="front" id="party" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11.500" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="6.500" cy="18" rx="3" ry="2.500" fill="currentColor"/><ellipse cx="16.500" cy="15.500" rx="3" ry="2.500" fill="currentColor"/></svg><span id="partyT">춤추기</span></button></div>
+    <div class="drape" id="drape" role="status"><i></i><i></i><p><span class="crew" aria-hidden="true"><i class="c3"><b></b></i><i class="c2"><b></b></i></span><span id="drapeT"></span></p></div></div>
+  <div class="who" id="who" role="group" aria-label="인형"></div>
+  <div class="rail" id="rail" hidden><div class="grip" id="grip" role="group" aria-label="화면을 끌 때" hidden><button data-g="spin" aria-label="돌리기" title="돌리기" aria-pressed="true"><span>돌리기</span></button><button data-g="haul" aria-label="옮기기" title="옮기기" aria-pressed="false"><span>옮기기</span></button></div><button class="mid" data-g="mid" aria-label="처음 위치로" title="처음 위치로"></button></div>
+  <div class="paper" id="paper" hidden><img id="result" alt="완성한 네컷 사진" draggable="false"><canvas id="ink" aria-label="낙서하는 곳"></canvas></div>
+  <div class="tools" id="tools" hidden><button id="kit" aria-label="펜 바꾸기" title="펜 바꾸기"></button><button id="undo">되돌리기</button><button id="wipe">모두 지우기</button></div>
+  <div class="intro" id="intro"><div class="card" id="card"><div class="hem"></div><i class="paw"></i><i class="paw"></i><i class="paw"></i><i class="paw"></i><i class="paw"></i><i class="paw"></i>
+    <h2>Plush Booth</h2><p>말랑한 인형 친구들을 꾸미고 <br>다 같이 네컷 사진을 찍어요!</p>
+    <ol><li><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="2"><circle cx="6.300" cy="7.300" r="2.700"/><circle cx="17.700" cy="7.300" r="2.700"/><ellipse cx="12" cy="13.400" rx="8.400" ry="6.900"/></g><g stroke="var(--hole,#fff)" fill="none" stroke-width="2"><path d="M8.600 12.800v.01M15.400 12.800v.01" stroke-width="2.600"/><path d="M10.500 15.600q.8 1 1.500 0 .7 1 1.500 0" stroke-width="1.500"/></g></svg><span><b>인형 꾸미기</b>동물, 옷, 장식을 마음대로 골라요</span></li><li><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.500C4.500 14.500 3.500 11 4.900 8.300 6.700 5.200 10.600 5.900 12 8.900c1.400-3 5.300-3.700 7.100-.6 1.400 2.700.4 6.200-7.100 11.200z" fill="currentColor"/></svg><span><b>포즈 잡기</b>컷마다 포즈, 표정, 거리를 맞춰요</span></li><li><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M8.200 6.500L9.600 4.500h4.800l1.400 2h2.700A2.500 2.500 0 0 1 21 9v8a2.500 2.500 0 0 1-2.500 2.500h-13A2.500 2.500 0 0 1 3 17V9a2.500 2.500 0 0 1 2.500-2.500z"/></g><g stroke="var(--hole,#fff)" fill="none" stroke-width="2"><circle cx="12" cy="12.800" r="3.600" stroke-width="2.400"/></g></svg><span><b>네컷 찍기</b>프레임을 고르고 사진으로 저장해요</span></li></ol>
+    <button class="btn" id="enter">꾸미러 가기</button></div></div>
+  <div class="load" id="load" role="status"><div class="gate"><svg class="booth" viewBox="0 0 200 172" aria-hidden="true"><ellipse cx="100" cy="163" rx="88" ry="7" fill="#e9b3bb"/><rect x="22" y="26" width="156" height="136" rx="16" fill="#d93a4e"/><clipPath id="win"><rect x="38" y="52" width="124" height="86" rx="12"/></clipPath><g clip-path="url(#win)"><rect x="38" y="52" width="124" height="86" fill="#fff4dc"/><g class="cur"><path d="M38 52h62v90H38z" fill="#f29aa7"/><path d="M53 52v90M69 52v90M85 52v90" stroke="#e57f8f" stroke-width="4"/></g><g class="cur r"><path d="M100 52h62v90h-62z" fill="#f29aa7"/><path d="M115 52v90M131 52v90M147 52v90" stroke="#e57f8f" stroke-width="4"/></g></g><path d="M14.0 22h21.5v20a10.75 10 0 0 1-21.5 0z" fill="#fff"/><path d="M35.5 22h21.5v20a10.75 10 0 0 1-21.5 0z" fill="#f7a9b4"/><path d="M57.0 22h21.5v20a10.75 10 0 0 1-21.5 0z" fill="#fff"/><path d="M78.5 22h21.5v20a10.75 10 0 0 1-21.5 0z" fill="#f7a9b4"/><path d="M100.0 22h21.5v20a10.75 10 0 0 1-21.5 0z" fill="#fff"/><path d="M121.5 22h21.5v20a10.75 10 0 0 1-21.5 0z" fill="#f7a9b4"/><path d="M143.0 22h21.5v20a10.75 10 0 0 1-21.5 0z" fill="#fff"/><path d="M164.5 22h21.5v20a10.75 10 0 0 1-21.5 0z" fill="#f7a9b4"/><rect x="14" y="16" width="172" height="10" rx="5" fill="#b32a3e"/><circle class="lamp" cx="100" cy="150" r="5" fill="#ffe08a"/></svg><span class="crew" aria-hidden="true"><i class="c0"><b></b></i><i class="c1"><b></b></i></span></div><p id="loadT">부스 커튼을 걷고 있어요</p><button class="btn" id="retry" hidden onclick="location.reload()">다시 불러오기</button></div>
+</main>
+<aside id="panel"><button class="pull" id="pull" aria-label="패널 펼치기" aria-expanded="false"><i></i></button>
+  <section id="dress">
+    <div id="dressBody"></div>
+  </section>
+  <section id="shoot" hidden>
+    <div class="reel"><div class="cuts" id="cuts" role="group" aria-label="컷 고르기"></div><div id="mode"></div></div>
+    <div id="shootBody"></div>
+  </section>
+  <section id="strip" hidden><div id="stripBody"></div></section>
+  <footer id="foot"><div id="tone"></div><div class="say"><p id="msg" role="status"></p><button id="anew" hidden>모두 다시 찍기</button></div><button class="btn soft" id="sub"></button><button class="btn soft" id="fresh" hidden></button><button class="btn" id="go"></button></footer>
+</aside>
+<div class="slip" id="slip" aria-hidden="true" hidden><i></i></div>
+</div>
+<dialog id="again" aria-labelledby="againT"><h2 id="againT">다시 해 볼까요?</h2><button class="x" data-a="" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round"/></svg></button>
+  <div><button data-a="shoot" data-i="camera">다시 찍기</button><button data-a="dress" data-i="doll">꾸미기</button><button data-a="new" data-i="home">처음부터</button></div><p>사진은 먼저 저장해 두세요.</p></dialog>
+<dialog id="reset" aria-labelledby="resetT" aria-describedby="resetP"><i id="resetPic" aria-hidden="true"></i><h2 id="resetT">이 친구를 초기화할까요?</h2><p id="resetP"></p><div><button class="btn soft" data-a="" autofocus>취소</button><button class="btn" data-a="ok">초기화</button></div></dialog>
+<dialog id="out" aria-labelledby="outT"><div class="drape" aria-hidden="true"><i></i><i></i></div>
+  <p class="ta" id="outT" role="status"></p>
+  <div class="mill"><div class="halo" aria-hidden="true"></div><div class="mouthpiece" aria-hidden="true"><i></i></div><div class="pals" aria-hidden="true"><b></b><b></b></div><div class="feed"><img id="outPic" alt="완성한 사진"></div></div>
+  <div class="act"><button class="btn soft" data-x>닫기</button><button class="btn" id="outGo"></button></div><canvas id="pop" aria-hidden="true"></canvas></dialog>
+<div class="drape hall" id="hall" role="status" hidden><i></i><i></i><p id="hallP"><span class="crew" aria-hidden="true"><i class="c1"><b></b></i><i class="c2"><b></b></i></span><b>어서 와요!</b><span>같이 사진 찍을 친구부터 골라 볼까요?</span></p></div>
+<script>
+{const t=(m,b)=>{if(window.pageReady)return;document.getElementById('loadT').textContent=m;if(b){document.getElementById('load').classList.add('fail');document.getElementById('retry').hidden=false}};
+window.loadFail=()=>t(window.no3d?'이 브라우저에서는 3D 화면을 열 수 없어요. 크롬이나 사파리에서 열어 주세요.':'페이지를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 불러와 주세요.',true);
+addEventListener('error',e=>{if(e.target.tagName!=='LINK')window.loadFail()},true);addEventListener('unhandledrejection',window.loadFail);
+setTimeout(()=>t('조금 오래 걸리고 있어요. 잠시만 기다려 주세요'),9000);setTimeout(()=>t('아직 다 불러오지 못했어요. 다시 불러와 주세요.',true),30000)}
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
+{
+/*APP*/
+}
+</script>
+</body>
+</html>

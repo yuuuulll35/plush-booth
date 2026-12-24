@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인형 15마리 보기</title>
+<meta name="claude:search" content="A 3D gallery of fifteen plush animal characters shown together on a lavender ground. Turn them all by dragging, try clothes, accessories, eyes, mouths and six motions on every one at once, and open any single animal large. Also a character viewer, model lineup or turnaround sheet.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ddd6f3,#2b2542);--ink:light-dark(#1d1a26,#f4f0ff);--card:light-dark(#fff,#3b3358);--soft:light-dark(#574f6b,#c5bbdf);--on:light-dark(#1d1a26,#f4f0ff);--onink:light-dark(#fff,#1d1a26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:24px 16px 40px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0;font-weight:750}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+nav,#pick{display:flex;flex-wrap:wrap;gap:8px}
+button,select{font:inherit;color:inherit;min-height:44px;border:0;border-radius:12px;background:var(--card);padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+:focus-visible{outline:3px solid #ff7f6e;outline-offset:2px}
+#pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));margin:16px 0 8px}
+label{display:grid;gap:2px;font-size:14px;color:var(--soft)}select{width:100%;color:var(--ink);font-size:16px;padding:0 10px}
+#stage{position:relative;touch-action:pan-y;cursor:grab}
+canvas{display:block;width:100%;height:100%}
+#names{position:absolute;inset:0;pointer-events:none}
+#names button{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;font-weight:650;background:none;white-space:nowrap}
+#names button:hover{background:var(--card)}
+#msg{min-height:24px;margin:0;color:var(--soft)}
+[hidden]{display:none!important}
+</style></head><body><main>
+<header><h1 id="title">인형 15마리</h1>
+<nav aria-label="보는 방향"><button id="all" hidden>전체 보기</button><button data-y="0" aria-pressed="true">앞</button><button data-y="-1.5708">왼쪽</button><button data-y="1.5708">오른쪽</button><button data-y="3.1416">뒤</button><button id="spin" aria-pressed="false">돌리기</button></nav></header>
+<div id="pick"></div>
+<p id="msg" role="status">인형을 불러오는 중</p>
+<div id="stage"><div id="names"></div></div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const $=i=>document.getElementById(i);
+const ANIMALS=[['rabbit','토끼'],['bear','곰'],['dog','강아지'],['cat','고양이'],['hamster','햄스터'],['wolf','늑대'],['fox','여우'],['tiger','호랑이'],['lion','사자'],['redpanda','랫서판다'],['otter','수달'],['hedgehog','고슴도치'],['deer','사슴'],['penguin','펭귄'],['seal','물범']];
+const PICK={
+  motion:['동작',[['','가만히'],['wave','손 흔들기'],['sleep','자기'],['toss','뒤척이기'],['tug','이불 당기기'],['kick','발차기'],['shiver','떨기']]],
+  eyes:['눈',[['','기본'],['sleep','감은 눈'],['happy','웃는 눈'],['button','단추 눈'],['flat','반쯤 뜬 눈'],['wide','동그란 눈'],['squeeze','질끈'],['wink','윙크']]],
+  mouth:['입',[['','기본'],['cat','고양이 입'],['smile','웃음'],['o','오'],['sad','시무룩'],['line','일자']]],
+  top:['상의',[['','없음'],['clothes/tee','티셔츠'],['clothes/hoodie','후드티'],['clothes/dress','원피스']]],
+  bottom:['하의',[['','없음'],['clothes/shorts','반바지']]],
+  head:['머리',[['','없음'],['accessories/head_ribbon','리본'],['accessories/head_crown','왕관']]],
+  face:['얼굴',[['','없음'],['accessories/face_glasses','안경']]],
+  neck:['목',[['','없음'],['accessories/neck_scarf','목도리'],['accessories/neck_bowtie','나비넥타이']]],
+  hand:['손',[['','없음'],['accessories/hand_balloon','풍선'],['accessories/hand_wand','별 지팡이']]]};
+const SLOTS=['top','bottom','head','face','neck','hand'],HIDE=['Body_Upper','Body_Lower','Belly','Back_Marks'];
+const MOOD={sleep:'sleep',toss:'sleep',shiver:'squeeze',wave:'happy'};
+const S={yaw:0,pitch:0,spin:false,...Object.fromEntries(Object.keys(PICK).map(k=>[k,'']))};
+Object.assign(S,window.claude?.hot?.data||{});
+const save=()=>window.claude?.hot?.snapshot?.(()=>({...S}));
+
+$('pick').innerHTML=Object.entries(PICK).map(([k,[t,o]])=>`<label>${t}<select id="p-${k}">${o.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label>`).join('');
+$('names').innerHTML=ANIMALS.map(([k,n])=>`<button data-k="${k}">${n}</button>`).join('');
+
+const gl=new THREE.WebGLRenderer({antialias:true,alpha:true});gl.setPixelRatio(Math.min(devicePixelRatio,2));gl.setScissorTest(true);$('stage').prepend(gl.domElement);
+const scene=new THREE.Scene();scene.add(new THREE.HemisphereLight('#ffffff','#e6cfc8',2.1));
+const sun=new THREE.DirectionalLight('#fff6ee',1.5);sun.position.set(-2.5,6,6);scene.add(sun);
+const cam=new THREE.PerspectiveCamera(20,1,.1,60);
+const loader=new GLTFLoader();loader.register(p=>{p.textureLoader=new THREE.TextureLoader(p.options.manager);return{name:'img'}});
+const cache={},glb=k=>cache[k]??=loader.loadAsync(k+'.glb').then(g=>g);
+const faces={},face=n=>faces[n]??=new THREE.TextureLoader().loadAsync(`faces/${n}.png`).then(t=>{t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;return t});
+let chars=[],clips=[],tiles=[],dirty=true,turn=0;
+const only=()=>ANIMALS.findIndex(a=>a[0]===location.hash.slice(1));
+
+function layout(){
+  const W=$('stage').clientWidth,f=only(),n=f<0?ANIMALS.length:1,cols=f<0?(W>820?5:3):1,w=W/cols,h=f<0?w*(W>820?.98:1.12):Math.max(300,Math.min(W*1.05,innerHeight-($("stage").getBoundingClientRect().top+scrollY)-44)),H=h*Math.ceil(n/cols);
+  $('stage').style.height=H+'px';gl.setSize(W,H,false);
+  tiles=(f<0?ANIMALS.map((_,i)=>i):[f]).map((c,i)=>({c,x:i%cols*w,y:Math.floor(i/cols)*h,w,h}));
+  document.querySelectorAll('#names button').forEach((b,i)=>{const t=tiles.find(t=>t.c===i);b.hidden=!t||f>=0;if(t){b.style.left=t.x+t.w/2+'px';b.style.top=t.y+t.h+'px'}});
+  $('all').hidden=f<0;$('title').textContent=f<0?'인형 15마리':ANIMALS[f][1];dirty=true;
+}
+const lying=()=>S.motion&&S.motion!=='wave';
+function draw(){
+  const H=$('stage').clientHeight,big=only()>=0,l=lying();
+  for(const t of tiles){
+    const c=chars[t.c];if(!c)continue;
+    for(const o of chars)if(o)o.o.visible=o===c;
+    c.g.rotation.y=S.yaw+turn;c.o.rotation.x=(l?-Math.PI/2+.35:0)+(l?0:S.pitch);c.o.position.set(0,l?.25:0,l?.65:0);
+    const pad=big?0:40,vh=t.h-pad,a=t.w/vh,z=Math.max(2.3,2.05/a)/2/Math.tan(cam.fov*Math.PI/360);
+    cam.aspect=a;cam.updateProjectionMatrix();
+    if(l){cam.position.set(0,.3+z*.75,z*.72);cam.lookAt(0,.3,0)}else{cam.position.set(0,1.1,z);cam.lookAt(0,.98,0)}
+    const y=H-t.y-vh;gl.setViewport(t.x,y,t.w,vh);gl.setScissor(t.x,y,t.w,vh);gl.render(scene,cam);
+  }
+}
+async function wear(c,slot){
+  const want=c.skip.includes(slot)?'':S[slot];if(c.want[slot]===want)return;c.want[slot]=want;
+  const src=want&&(await glb(want)).scene;if(c.want[slot]!==want)return;
+  c.on[slot]?.removeFromParent();delete c.on[slot];
+  if(src){
+    let m;src.traverse(x=>{if(!m&&(x.userData.hides||x.userData.attach))m=x});
+    if(m.userData.hides){
+      const w=new THREE.Group();w.userData.hides=m.userData.hides;
+      for(const x of m.isMesh?[m]:m.children){const y=x.clone();y.frustumCulled=false;y.bind(new THREE.Skeleton(x.skeleton.bones.map(b=>c.g.getObjectByName(b.name)),x.skeleton.boneInverses),x.bindMatrix);w.add(y)}
+      c.g.add(w);c.on[slot]=w;
+    }else{const y=m.clone(),at=[].concat(m.userData.attach).at(-1);c.g.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(at)).add(y);c.on[slot]=y}
+  }
+  const h=Object.values(c.on).flatMap(x=>x.userData.hides||[]);for(const k of HIDE){const x=c.g.getObjectByName(k);if(x)x.visible=!h.includes(k)}
+  dirty=true;
+}
+async function look(c){
+  const e=S.eyes||MOOD[S.motion],m=S.mouth,[et,mt]=await Promise.all([e&&face('eyes_'+e),m&&face('mouth_'+m)]);
+  if(e!==(S.eyes||MOOD[S.motion])||m!==S.mouth)return;
+  c.eye.map=et||c.eye0;c.lip.map=mt||c.lip0;dirty=true;
+}
+function play(c){
+  if(c.now===S.motion)return;const q=c.act[S.motion];c.act[c.now]?.fadeOut(.25);
+  if(q)q.reset().fadeIn(.25).play();else{c.mix.stopAllAction()}c.now=S.motion;dirty=true;
+}
+const dress=c=>Promise.all([...SLOTS.map(s=>wear(c,s)),look(c)]).then(()=>play(c));
+const refresh=()=>Promise.all(chars.filter(Boolean).map(dress)).catch(()=>{$('msg').textContent='일부 파일을 불러오지 못했어요. 새로고침해 주세요.'});
+function sync(){
+  for(const k in PICK)$('p-'+k).value=S[k];
+  document.querySelectorAll('[data-y]').forEach(b=>b.setAttribute('aria-pressed',!S.spin&&!S.pitch&&Math.abs(S.yaw-b.dataset.y)<.01));$('spin').setAttribute('aria-pressed',S.spin);save();dirty=true;
+}
+for(const k in PICK)$('p-'+k).onchange=e=>{S[k]=e.target.value;sync();refresh()};
+document.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{S.yaw=+b.dataset.y;S.pitch=0;S.spin=false;turn=0;sync()});
+$('spin').onclick=()=>{if(S.spin){S.yaw+=turn;turn=0}S.spin=!S.spin;sync()};
+$('all').onclick=()=>{location.hash='all'};
+document.querySelectorAll('#names button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.k});
+let d=null;const cv=gl.domElement;
+cv.onpointerdown=e=>{d={x:e.clientX,y:e.clientY,yaw:S.yaw+turn,p:S.pitch,m:false};cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!d)return;const x=e.clientX-d.x,y=e.clientY-d.y;if(Math.hypot(x,y)>5)d.m=true;if(!d.m)return;S.spin=false;turn=0;S.yaw=d.yaw+x*.01;if(only()>=0)S.pitch=Math.max(-.5,Math.min(.7,d.p+y*.006));sync()};
+cv.onpointerup=e=>{if(d&&!d.m&&only()<0){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,t=tiles.find(t=>x>=t.x&&x<t.x+t.w&&y>=t.y&&y<t.y+t.h);if(t)location.hash=ANIMALS[t.c][0]}d=null};
+cv.onpointercancel=()=>{d=null};
+addEventListener('hashchange',()=>{S.pitch=0;sync();layout();say()});
+const ro=new ResizeObserver(layout);ro.observe($('stage').parentElement);
+sync();layout();
+
+const clock=new THREE.Clock();
+gl.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.1);if(S.spin)turn+=dt*.8;if(S.motion)for(const c of chars)c?.mix.update(dt);if(dirty||S.spin||S.motion){dirty=false;draw()}});
+
+let done=0;const say=()=>{$('msg').textContent=done<ANIMALS.length?`인형을 불러오는 중 ${done} / ${ANIMALS.length}`:only()<0?'끌면 돌아가고, 인형을 누르면 크게 보여요.':'끌면 돌아가요.'};
+try{
+  clips=(await glb('animations')).animations;say();
+  await Promise.all(ANIMALS.map(async([k],i)=>{
+    const g=(await glb('characters/'+k)).scene,o=new THREE.Group(),skip=[];o.add(g);scene.add(o);g.traverse(x=>{x.frustumCulled=false;if(x.userData.skip_slots)skip.push(...x.userData.skip_slots)});
+    const mix=new THREE.AnimationMixer(g),act=Object.fromEntries(clips.map(a=>[a.name,mix.clipAction(a)])),eye=g.getObjectByName('Eyes').material,lip=g.getObjectByName('Mouth').material;
+    const c={g,o,mix,act,skip,eye,lip,eye0:eye.map,lip0:lip.map,on:{},want:Object.fromEntries(SLOTS.map(s=>[s,''])),now:''};
+    chars[i]=c;done++;say();dirty=true;await dress(c);
+  }));
+}catch(e){console.error(e);$('msg').textContent='인형을 불러오지 못했어요. 새로고침해 주세요.'}
+</script></body></html>

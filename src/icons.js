@@ -1,0 +1,25 @@
+const FURN=[['흰색','#f6f1ea'],['연회색','#ebe7ee'],['크림','#f7ead9'],['베이지','#f1c697'],['주황','#e3955a'],['연갈색','#c99470'],['갈색','#9a7055'],['회색','#9aa0a8'],['진갈색','#5b4a45'],['검정','#3c3742']],FUR=FURN.map(x=>x[1]);
+const PTC=['#f4a9b6','#ffd0d9','#f2ae7e','#c79ddb','#d7d0dc','#ffffff'];
+const PJC=[['하늘','#9fc2ee'],['분홍','#f4a7b9'],['민트','#a9dcb9'],['노랑','#f6d68a'],['보라','#c3b2f2'],['코랄','#f6a58e'],['남색','#5d6fb8'],['흰색','#f3f0ea'],['회색','#b9b6bf'],['버건디','#8e3b49'],['검정','#3a3640']];
+const EAR={cat:'<path d="M7 17 8.5 4.5Q9 3 10.5 4L19 11zM33 17 31.5 4.5Q31 3 29.5 4L21 11z"/>',
+  fox:'<path d="M7 18 10 1.8Q10.5.5 11.6 1.5L19 12zM33 18 30 1.8Q29.5.5 28.4 1.5L21 12z"/>',
+  wolf:'<path d="M6.5 18 8 2.5Q8.5 1 10 2L17 11zM33.5 18 32 2.5Q31.5 1 30 2L23 11z"/>',
+  rabbit:'<rect x="11" y="0" width="6.4" height="19" rx="3.2" transform="rotate(-9 14 18)"/><rect x="22.6" y="0" width="6.4" height="19" rx="3.2" transform="rotate(9 26 18)"/>',
+  bear:'<circle cx="10" cy="11" r="5"/><circle cx="30" cy="11" r="5"/>',
+  lion:'<circle cx="11" cy="7.5" r="4"/><circle cx="29" cy="7.5" r="4"/>',
+  mouse:'<circle cx="8.5" cy="9" r="8"/><circle cx="31.5" cy="9" r="8"/>',
+  hamster:'<circle cx="10.5" cy="11" r="4.2"/><circle cx="29.5" cy="11" r="4.2"/>',
+  dog:'',penguin:'',
+  tiger:'<circle cx="10" cy="11" r="5"/><circle cx="30" cy="11" r="5"/>',redpanda:'<circle cx="9" cy="10" r="6"/><circle cx="31" cy="10" r="6"/>',otter:'<circle cx="8.500" cy="13" r="3.600"/><circle cx="31.500" cy="13" r="3.600"/>',
+  deer:'<ellipse cx="5" cy="14" rx="5" ry="3" transform="rotate(24 5 14)"/><ellipse cx="35" cy="14" rx="5" ry="3" transform="rotate(-24 35 14)"/><path d="M14 13V3M14 7 9.500 3.500M26 13V3M26 7l4.500-3.500" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+  hedgehog:'<circle cx="11" cy="9" r="3.500"/><circle cx="29" cy="9" r="3.500"/>'};
+const MARK={tiger:'<path d="M20 12v5M15.500 12.500l1 3.500M24.500 12.500l-1 3.500M5.500 21h4M5.500 25h4M34.500 21h-4M34.500 25h-4" stroke="var(--cut)" stroke-width="1.700" stroke-linecap="round"/>',
+  redpanda:'<path d="M9.500 26.500q1-3 4-2M30.500 26.500q-1-3-4-2" fill="none" stroke="var(--cut)" stroke-width="2" stroke-linecap="round"/>',
+  otter:'<path d="M3.500 24l6 .8M3.800 28l5.700-1.200M36.500 24l-6 .8M36.200 28l-5.700-1.200" stroke="var(--cut)" stroke-width="1.300" stroke-linecap="round"/>',
+  penguin:'<path d="M7.500 25Q7 16.500 14 16.500q4.500 0 6 3.500 1.500-3.500 6-3.500 7 0 6.500 8.500" fill="none" stroke="var(--cut)" stroke-width="1.500"/><ellipse cx="20" cy="26" rx="3" ry="1.800"/>'};
+const MANE=Array.from({length:12},(_,i)=>`<circle cx="${(20+14*Math.cos(i*PI/6)).toFixed(1)}" cy="${(20.5+11*Math.sin(i*PI/6)).toFixed(1)}" r="4.6"/>`).join('');
+const head=a=>`<svg viewBox="0 0 40 36" fill="currentColor">${EAR[a]}${['lion','hedgehog'].includes(a)?MANE+'<ellipse cx="20" cy="21.5" rx="12" ry="9.3" stroke="var(--cut)" stroke-width="1.5"/>':'<ellipse cx="20" cy="22" rx="15" ry="11.5"/>'}${a==='dog'?'<g stroke="var(--cut)" stroke-width="1.5"><ellipse cx="6.5" cy="20" rx="4" ry="8.5" transform="rotate(16 6.5 20)"/><ellipse cx="33.5" cy="20" rx="4" ry="8.5" transform="rotate(-16 33.5 20)"/></g>':''}<g fill="var(--cut)"><circle cx="14" cy="23" r="1.7"/><circle cx="26" cy="23" r="1.7"/>${a==='wolf'?'<path d="M16.5 27.5h7L20 30.5z"/>':MARK[a]?MARK[a]:a==='hamster'?'<path d="M5.4 22.5Q13 21 20 15Q27 21 34.6 22.5" fill="none" stroke="var(--cut)" stroke-width="1.4"/><path d="M17.500 27q1.250 1.800 2.500 0q1.250 1.800 2.500 0" fill="none" stroke="var(--cut)" stroke-width="1.200" stroke-linecap="round"/>':a==='mouse'?'<circle cx="20" cy="26.5" r="1.6"/><path d="M3 25l6 .6v1L3 27zM37 25l-6 .6v1l6 .4z"/><circle cx="8.5" cy="9" r="4.2"/><circle cx="31.5" cy="9" r="4.2"/>':a==='bear'||a==='lion'?'<ellipse cx="20" cy="27" rx="3.6" ry="2.5"/>':''}</g></svg>`;
+const EYE_ICON={happy:'<path d="M5.500 20.500q5.500-8 11 0M23.500 20.500q5.500-8 11 0" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/>',slit:'<path d="M4.500 19q6.500-3 13 0M22.500 19q6.500-3 13 0" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/>',dot:'<circle cx="11" cy="18" r="3"/><circle cx="29" cy="18" r="3"/>',button:'<circle cx="11" cy="18" r="5"/><circle cx="29" cy="18" r="5"/>',flat:'<path d="M4 14h14v2.4h-2a5 5 0 0 1-10 0H4zM22 14h14v2.4h-2a5 5 0 0 1-10 0h-2z"/>'};
+const NONE_ICON='<circle cx="20" cy="18" r="10.500" fill="none" stroke="currentColor" stroke-width="3.400"/><path d="M12.800 25.200L27.200 10.800" stroke="currentColor" stroke-width="3.400" stroke-linecap="round"/>';
+const THUMBS=[...TOPS,...OUTERS,...BOTTOMS,...SOCKS,...SHOES,...GLOVES].map(x=>x[0]).filter(k=>k!=='none').concat(ACCS.map(x=>x[0]),SETS.flatMap(([g,l])=>l.map(x=>g+x[0])));
+const TC=10,thumb=k=>{const i=THUMBS.indexOf(k),n=Math.ceil(THUMBS.length/TC);return`<span class="th" style="background-size:${TC*100}% ${n*100}%;background-position:${i%TC*100/(TC-1)}% ${Math.floor(i/TC)*100/(n-1)}%"></span>`};

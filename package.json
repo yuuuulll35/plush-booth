@@ -1,0 +1,11 @@
+{
+  "name": "plush-booth",
+  "private": true,
+  "scripts": {
+    "build": "node tools/pack.mjs && python3 tools/build.py"
+  },
+  "devDependencies": {
+    "gltfpack": "^1.3.0",
+    "three": "0.160.0"
+  }
+}

@@ -1,0 +1,4 @@
+node_modules
+*.local.html
+shots
+__pycache__
