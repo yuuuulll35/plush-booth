@@ -67,7 +67,7 @@ function goal(c,aspect){
 const riser=part(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({roughness:.95}),scene,null);riser.visible=false;
 const dolls=[];
 const paws=document.querySelectorAll('.paw');let beat=0,came3=[],up=still?2:-1;
-const unit=()=>Math.min(118,(view.clientWidth-16)/3.95,view.clientHeight>440?999:(view.clientHeight-$('card').offsetHeight-16)/1.66);
+const unit=()=>Math.min(118,(view.clientWidth-16)/3.95,($('card').offsetTop-8)/1.66);
 function peek(){
   const v=view.getBoundingClientRect(),k=$('card').getBoundingClientRect(),u=unit();
   return{x:0,y:.4-(v.height/2-(k.top-v.top))/u,px:0,d:v.height/u/2/Math.tan(cam.fov*PI/360)};
@@ -295,7 +295,7 @@ function sift(){
   dot('kindwear',k=>+(!off(k)&&wornOf(D(),k)!=='none'));dot('kindacc',k=>inPlace(+k.slice(3)).length);dot('kindprop',k=>[...document.querySelectorAll(`[data-k=${k}] [data-v]`)].filter(b=>b.dataset.v&&BIND[k].has(b.dataset.v)).length);dot('kindlook',k=>k==='mark'?Object.keys(D().marks).length:0);
 }
 document.querySelectorAll('.flt select').forEach(e=>e.onchange=()=>{seek.theme=e.value;sync();top0()});document.querySelectorAll('[data-all]').forEach(e=>e.onclick=()=>{seek.theme='all';sync()});
-addEventListener('speak',()=>{sync();resize()});
+addEventListener('speak',()=>{sync();resize()});document.fonts.ready.then(()=>foot());
 function sync(smooth){
   document.body.dataset.step=S.step;document.body.classList.toggle('one',S.one);$('last').textContent=S.one?'사진':'네컷';
   $('steps').querySelectorAll('button').forEach(b=>{b.toggleAttribute('aria-current',b.dataset.s===S.step);b.disabled=b.dataset.s==='strip'&&!done()});
@@ -336,6 +336,7 @@ function foot(){
     else{s.hidden=m||!some;paint(s,'retry','처음부터');paint(g,'camera',some?'이어서 찍기':'촬영 시작',m)}
   }else{paint(s,'retry','다시 하기',true);paint(g,'save',m?'저장':'이미지 저장')}
   $('anew').hidden=S.step!=='shoot'||b||S.one||!(m?some:done());if(m)paint($('anew'),'retry','모두 다시 찍기',true);else if($('anew').dataset.h){delete $('anew').dataset.h;$('anew').className='';$('anew').textContent='모두 다시 찍기'}
+  window.settle();z.style.left=m&&S.step==='dress'?s.offsetLeft+s.offsetWidth+8+'px':'';
   $('msg').textContent=note||(S.step==='shoot'&&!b&&!m?(S.one?'':done()?'컷을 눌러 다시 찍을 수 있어요.':''):'');
 }
 const SLIP=$('slip'),SHORT=matchMedia('(max-height:500px)'),PANES=[$('panel'),...document.querySelectorAll('[data-tab]')];
