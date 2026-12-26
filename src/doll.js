@@ -279,10 +279,31 @@ function maskOn(a,o,z,d,up){
   const look=(x,y)=>{const u=Math.min(nx-1.001,Math.abs(x)/sx),v=Math.min(ny-1.001,Math.max(0,(y-y0)/sy));return curve(q=>curve(p=>map[Math.max(0,Math.min(ny-1,q))*nx+Math.min(nx-1,Math.abs(p))],u),v)};
   const made=[],tied=[];o.traverse(m=>{if(!m.isMesh)return;const id=m.geometry.uuid;if(kept[id]){m.geometry=kept[id];return}const g=kept[id]=m.geometry=m.geometry.clone(),P=g.attributes.position=g.attributes.position.clone();made.push(g);if(STRAPS[a]&&unstrap(g))tied.push(g);for(let i=0;i<P.count;i++){const x=P.getX(i),b=curve(k=>BASE_Z[Math.min(26,Math.abs(k))],Math.min(25.999,Math.abs(x)/.02)),y=P.getY(i)+(full?.035:0);P.setY(i,y);P.setZ(i,P.getZ(i)-b+(full?.034:.022)+look(x,y))}});if(up&&made.length)raise(made.map(g=>g.attributes.position),z,at);tied.forEach(g=>[].concat(STRAPS[a]).forEach(q=>graft(g,strapOf(z,at,q,up))));made.forEach(g=>{g.deleteAttribute('normal');g.computeVertexNormals();if(STRAPS[a]||a==='lacemask'||a==='foxmask')sleek(g,16);g.boundingBox=g.boundingSphere=null});
 }
-const MARKS=[['mole','눈물점','#4a3330',.05,[.42,-.16]],['freckles','주근깨','#a8694a',.17,[.36,-.2],1],['blush','홍조','#ff8f98',.2,[.44,-.24],1],['shade','얼굴 그늘','#85757d',1,[0,0],1],['scar','흉터','#b4605c',.24,[.4,-.12]],['longscar','세로 흉터','#b4605c',.46,[.4,-.02],0,1],['crossscar','십자 흉터','#b4605c',.22,[.42,-.2]],['stitch','꿰맨 자국','#5a3f3c',.19,[.42,-.18]],['tear','눈물','#6fbdf2',.17,[.4,-.24]],['heart','하트','#ef5a72',.12,[.44,-.2]],['star','별','#ffc93d',.13,[.44,-.2]],['moon','달','#f3c85c',.12,[.44,-.2]],['bolt','번개','#ffc93d',.14,[.44,-.16]],['flower','꽃','#f7a9b8',.14,[.44,-.2]],['paw','발바닥','#6d4a4a',.13,[.44,-.2]],['snow','눈꽃','#8fbdf0',.14,[.44,-.2]],['barcode','바코드','#3d3842',.13,[.44,-.22]],['tattoo','덩굴 문신','#4b4450',.2,[.46,-.08]]],markOf=k=>MARKS.find(x=>x[0]===k),markTex={};
+const MARKS=[['mole','눈물점','#4a3330',.05,[.42,-.16]],['freckles','주근깨','#a8694a',.17,[.36,-.2],1],['blush','홍조','#ff8f98',.2,[.44,-.24],1],['shade','얼굴 그늘','#85757d',1,[0,0],1],['scar','흉터','#b4605c',.24,[.4,-.12]],['longscar','세로 흉터','#b4605c',.46,[.4,-.02],0,1],['crossscar','십자 흉터','#b4605c',.22,[.42,-.2]],['stitch','꿰맨 자국','#5a3f3c',.19,[.42,-.18]],['tear','눈물','#6fbdf2',.17,[.4,-.24]],['heart','하트','#ef5a72',.12,[.44,-.2]],['star','별','#ffc93d',.13,[.44,-.2]],['moon','달','#f3c85c',.12,[.44,-.2]],['bolt','번개','#ffc93d',.14,[.44,-.16]],['flower','꽃','#f7a9b8',.14,[.44,-.2]],['paw','발바닥','#6d4a4a',.13,[.44,-.2]],['snow','눈꽃','#8fbdf0',.14,[.44,-.2]],['barcode','바코드','#3d3842',.13,[.44,-.22]],['tattoo','덩굴 문신','#4b4450',.2,[.46,-.08]],['stache','기본 수염','#4a3228',.4,[0,-.245],0,0,1],['fullstache','풍성 수염','#4a3228',.5,[0,-.305],0,0,1],['curlstache','말린 수염','#4a3228',.42,[0,-.215],0,0,1],['gullstache','갈매기 수염','#4a3228',.44,[0,-.228],0,0,1],['wavestache','물결 수염','#4a3228',.48,[0,-.245],0,0,1],['goatee','염소 수염','#4a3228',.17,[0,-.62],0,1,1],['beard','턱수염','#4a3228',1,[0,-.45],0,1,2],['fullbeard','풍성 턱수염','#4a3228',1,[0,-.45],0,1,2],['sideburns','구레나룻','#4a3228',1,[0,-.45],0,1,2],['chinbeard','짧은 턱수염','#4a3228',.18,[0,-.6],0,1,1]],markOf=k=>MARKS.find(x=>x[0]===k),markTex={};
+const HAIR={
+  stache:'M-1,-8C8,-22 28,-20 36,-5C42,6 52,6 60,-9C62,12 44,23 26,20C14,18 6,12 -1,8Z',
+  fullstache:'M-1,-16C10,-32 34,-32 42,-13C46,-4 54,-3 61,-12C65,12 54,32 32,32C16,32 6,24 -1,12Z',
+  curlstache:'M0,-4C9,-5 15,-3 22,2C31,9 42,13 51,7C62,-1 60,-17 48,-18C38,-19 34,-7 42,-4C46,-3 49,-6 47,-9',
+  gullstache:'M-1,-12C8,-17 16,-13 26,-8C38,-2 50,3 61,5C46,11 28,9 16,2C9,-2 5,-3 -1,-3Z',
+  wavestache:'M-1,-8C6,-18 18,-17 26,-6C32,2 44,4 50,-6C52,-11 56,-14 60,-12C62,5 52,18 37,17C28,16 21,12 13,14C8,17 4,17 -1,14Z',
+  goatee:'M-1,-38L30,-38Q36,-38 32,-30L4,48Q2,52 -1,52Z',
+  chinbeard:'M-1,-22L44,-22Q52,-22 50,-12C44,18 22,32 -1,32Z',
+  beard:'M-1,2C24,2 46,-12 61,-54C64,4 38,48 -1,50Z',
+  fullbeard:'M-1,-19C4,-25 8,-27 14,-25C32,-22 50,-32 61,-58C64,-30 60,-8 52,8L48,6L44,24L38,20L32,40L25,35L18,52L11,46L-1,62Z',
+  sideburns:'M61,-54L38,-42C38,-16 30,16 12,40C40,40 62,0 61,-54Z'};
+const barred=(a,k)=>k==='curlstache'&&['cat','rabbit','dog','hamster','mouse'].includes(a),puffs={},drops={};
+function puffOf(k){
+  if(puffs[k])return puffs[k];const N=256,a=document.createElement('canvas');a.width=a.height=N;const g=a.getContext('2d',{willReadFrequently:true}),src=drawMark(k,'#fff');g.drawImage(src,0,0,N,N);
+  const A=g.getImageData(0,0,N,N).data,big=markOf(k)[7]===2,wide=big?7:9;let f=new Float32Array(N*N);for(let i=0;i<N*N;i++)f[i]=A[i*4+3]/255;const base=f;
+  for(let q=0;q<3;q++)for(const[u,v]of[[1,N],[N,1]]){const o=new Float32Array(N*N);for(let j=0;j<N;j++){let s=0;for(let i=-wide;i<N;i++){const p=i+wide,m=i-wide-1;if(p<N)s+=f[p*u+j*v];if(m>=0)s-=f[m*u+j*v];if(i>=0)o[i*u+j*v]=s/(2*wide+1)}}f=o}
+  const out=g.createImageData(N,N),D=out.data,at=(x,y)=>{const i=Math.min(N-1,Math.max(0,y))*N+Math.min(N-1,Math.max(0,x));return f[i]*(1+.035*Math.sin(x*.55+Math.sin(y*.09)*3)*base[i])};
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u=(at(x-1,y)-at(x+1,y))*11,v=(at(x,y+1)-at(x,y-1))*11,l=Math.hypot(u,v,1),i=(y*N+x)*4;D[i]=127.5+u/l*127.5;D[i+1]=127.5+v/l*127.5;D[i+2]=127.5+127.5/l;D[i+3]=255}
+  g.putImageData(out,0,0);const t=new THREE.CanvasTexture(a);t.anisotropy=4;return puffs[k]=t;
+}
 function drawMark(k,color){
-  const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),T=2*PI,L=(...p)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))},dot=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,T);g.fill()};
-  g.fillStyle=g.strokeStyle=color;g.lineCap=g.lineJoin='round';
+  const c=document.createElement('canvas');const X=markOf(k)[7]?4:1;c.width=c.height=128*X;const g=c.getContext('2d'),T=2*PI,L=(...p)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))},dot=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,T);g.fill()};
+  g.scale(X,X);g.fillStyle=g.strokeStyle=color;g.lineCap=g.lineJoin='round';
+  if(X>1){const w=k==='curlstache'?7:3;g.lineWidth=w;for(const s of[1,-1]){g.save();g.translate(64,64);g.scale(s,1);const q=new Path2D(HAIR[k]);if(w<7)g.fill(q);g.stroke(q);g.restore()}return c}
   if(k==='mole')dot(64,64,46);
   if(k==='freckles')for(const[x,y,r]of[[30,52,8],[58,40,7],[88,50,8],[44,78,7],[74,80,8],[102,76,6]])dot(x,y,r);
   if(k==='blush'){const q=g.createRadialGradient(64,64,6,64,64,60);const h=new THREE.Color(color).getHexString();q.addColorStop(0,`#${h}cc`);q.addColorStop(.55,`#${h}88`);q.addColorStop(1,`#${h}00`);g.fillStyle=q;g.fillRect(0,0,128,128)}
@@ -305,11 +326,21 @@ function drawMark(k,color){
   return c;
 }
 const markSize=(d,k)=>{const v=d.markS?.[k]||0;return v<0?1+v*.6:1+v*1.6},markLow=(d,k)=>d.markU?.[k]??!!markOf(k)[6];
+function feel(z){
+  if(z.felt)return z.felt;const nx=171,ny=136,x0=-1.7,y0=-1.35,sx=3.4/(nx-1),sy=2.7/(ny-1),R=new Float32Array(nx*ny),O=V(0,z.eyeY,z.deep),v=[V(),V(),V()],n=V(),q=V(),d=V(),side=[V(),V(),V()];
+  for(const o of z.face){const P=o.geometry.attributes.position,I=o.geometry.index,m=I?I.count:P.count;
+    for(let i=0;i<m;i+=3){let a0=9,a1=-9,b0=9,b1=-9;for(let j=0;j<3;j++){const p=v[j].fromBufferAttribute(P,I?I.getX(i+j):i+j).sub(O),a=Math.atan2(p.x,p.z),b=Math.atan2(p.y,Math.hypot(p.x,p.z));a0=Math.min(a0,a);a1=Math.max(a1,a);b0=Math.min(b0,b);b1=Math.max(b1,b)}
+      if(a1-a0>3||a1<x0||a0>-x0||b1<y0)continue;n.subVectors(v[1],v[0]).cross(q.subVectors(v[2],v[0]));const h=n.dot(v[0]);if(!h)continue;for(let j=0;j<3;j++)side[j].crossVectors(v[j],v[(j+1)%3]);
+      const e=Math.sign(side[0].dot(v[2]));for(let y=Math.max(0,Math.floor((b0-y0)/sy)-1);y<=Math.min(ny-1,Math.ceil((b1-y0)/sy)+1);y++)for(let x=Math.max(0,Math.floor((a0-x0)/sx)-1);x<=Math.min(nx-1,Math.ceil((a1-x0)/sx)+1);x++){const t=x0+x*sx,b=y0+y*sy;d.set(Math.sin(t)*Math.cos(b),Math.sin(b),Math.cos(t)*Math.cos(b));if(side.some(s=>s.dot(d)*e<-1e-7))continue;const r=h/n.dot(d);if(r>0&&r<3&&r>R[y*nx+x])R[y*nx+x]=r}}}
+  return z.felt=(t,b)=>{const x=Math.min(nx-1.001,Math.max(0,(t-x0)/sx)),y=Math.min(ny-1.001,Math.max(0,(b-y0)/sy)),i=Math.floor(x),j=Math.floor(y),u=x-i,w=y-j,k=j*nx+i,l=[[R[k],(1-u)*(1-w)],[R[k+1],u*(1-w)],[R[k+nx],(1-u)*w],[R[k+nx+1],u*w]];let s=0,g=0;for(const[r,f]of l)if(r){s+=r*f;g+=f}return g>.01?s/g:0};
+}
+const sag=(z,k)=>markOf(k)[7]?z.lip:0;
 function decalOf(z,k,[a,b],geo,big=1){
-  const s=markOf(k)[3]*big,n=14,O=V(0,z.eyeY,z.deep),ray=new THREE.Raycaster(),cast=d=>{ray.set(O.clone().addScaledVector(d,3),d.clone().negate());const h=ray.intersectObjects(z.face,false)[0];if(!h)return null;const m=h.face.normal.clone();if(m.dot(d)<0)m.negate();return[h.point,m]};
+  b+=sag(z,k);  const s=markOf(k)[3]*big,hug=markOf(k)[7]===2,touchy=markOf(k)[7]&&feel(z),n=markOf(k)[7]?hug?26:20:14,O=V(0,z.eyeY,z.deep),ray=new THREE.Raycaster(),cast=d=>{ray.set(O.clone().addScaledVector(d,3),d.clone().negate());const h=ray.intersectObjects(z.face,false)[0];if(!h)return null;const m=h.face.normal.clone();if(m.dot(d)<0)m.negate();return[h.point,m]};
   const d=V(Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)),h=cast(d);if(!h)return null;
+  if(hug){geo??=new THREE.PlaneGeometry(1,1,n-1,n-1);const P=geo.attributes.position;let far=h[0].distanceTo(O);for(let i=0;i<n*n;i++){const t=a+(i%n/(n-1)-.5)*(z.deep?3.3:2.5)*s,e=Math.max(-1.5,b+(.5-Math.floor(i/n)/(n-1))*1.3*s),u=V(Math.sin(t)*Math.cos(e),Math.sin(e),Math.cos(t)*Math.cos(e));far=touchy(t,e)||far;u.multiplyScalar(far+.006).add(O);P.setXYZ(i,u.x,u.y,u.z)}P.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();return geo}
   const m=h[1].lerp(d,.4).normalize(),u=V(0,1,0).cross(m).normalize(),w=m.clone().cross(u);geo??=new THREE.PlaneGeometry(1,1,n-1,n-1);const P=geo.attributes.position;
-  for(let i=0;i<n*n;i++){const p=h[0].clone().addScaledVector(u,((i%n)/(n-1)-.5)*s).addScaledVector(w,(.5-Math.floor(i/n)/(n-1))*s),q=cast(p.clone().sub(O).normalize());if(q&&q[0].distanceTo(p)<Math.max(.12,s*.55))p.copy(q[0]).addScaledVector(q[1],.005);P.setXYZ(i,p.x,p.y,p.z)}
+  for(let i=0;i<n*n;i++){const p=h[0].clone().addScaledVector(u,((i%n)/(n-1)-.5)*s).addScaledVector(w,(.5-Math.floor(i/n)/(n-1))*s),c=p.clone().sub(O).normalize(),r=touchy&&touchy(Math.atan2(c.x,c.z),Math.asin(c.y)),q=touchy?r&&[c.clone().multiplyScalar(r).add(O),c]:cast(c);if(q&&q[0].distanceTo(p)<Math.max(.12,s*.55))p.copy(q[0]).addScaledVector(q[1],.005);P.setXYZ(i,p.x,p.y,p.z)}
   P.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();return geo;
 }
 function skullOf(a,g){
@@ -326,7 +357,8 @@ function skullOf(a,g){
   const face=[];g.traverse(o=>{if(o.isMesh&&!o.material.transparent&&!/^(Body|Tail|Belly|Back|Ear|Mane|Antler|Spine|Whisker|Curl)/.test(o.name+'')&&!/^(Ear|Mane|Antler|Body)/.test(o.parent.name)){const x=new THREE.Mesh(o.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));x.updateMatrixWorld();face.push(x)}});
   const solid=[...skin,...mane];g.traverse(o=>{if(o.isMesh&&/Ear|Antler/.test(o.name+o.parent.name)&&!o.material.transparent){const x=new THREE.Mesh(o.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));x.updateMatrixWorld();solid.push(x)}});
   const lugs=[];g.traverse(o=>{if(o.isMesh&&/^Ear/.test(o.name.startsWith('Ear')?o.name:o.parent.name))lugs.push(o)});let ball=m.top-(e.min.y+e.max.y)/2;for(const o of skin){const P=o.geometry.attributes.position;for(let i=0;i<P.count;i++)if(!lugs.some(l=>l.geometry===o.geometry))ball=Math.max(ball,Math.hypot(P.getX(i),P.getY(i)-(e.min.y+e.max.y)/2))}
-  return{kept:{},lugs,ball,skin,solid,face,eyeY:(e.min.y+e.max.y)/2,deep,rim,arc,lean,tilt,loop,front,fit:[sx*k,sy*k],skullY:m.y+(m.top-m.y)*sy*k};
+  const mouth=new THREE.Box3().setFromObject(g.getObjectByName('Mouth')),lip=Math.atan2((mouth.min.y+mouth.max.y)/2-(e.min.y+e.max.y)/2,mouth.max.z-deep)+.24;
+  return{kept:{},lip,lugs,ball,skin,solid,face,eyeY:(e.min.y+e.max.y)/2,deep,rim,arc,lean,tilt,loop,front,fit:[sx*k,sy*k],skullY:m.y+(m.top-m.y)*sy*k};
 }
 function sizeOf(a){
   const g=store['characters/'+a];if(!g)return{top:1.5,wide:.58,head:1.35,skullY:1.4,deep:0,fit:[1,1]};
@@ -513,15 +545,19 @@ function makeDoll(){
       fragmentShader:'varying vec3 p;uniform vec3 c,o;uniform float k,r;void main(){vec3 q=p-o;float a=abs(atan(q.x,q.z)),b=atan(q.y,length(q.xz)),e=mix(-.1,-.17,smoothstep(0.,.4,a))+.13*smoothstep(.45,.95,a)+min(.6,.3*pow(max(0.,a-.95),2.)),w=fwidth(b-e)+.004,s=smoothstep(-w,w,b-e)*smoothstep(-.24,.08,q.z)*(1.-smoothstep(r*1.01,r*1.4,length(q)))*mix(.55,1.,smoothstep(-.1,.5,b))*k;gl_FragColor=vec4(mix(vec3(1.),c,min(s,1.)),1.);}'});trash.push(gloom);dim(data.markS?.shade||0);
     let bald=false;body.traverse(o=>{if(!o.isBone&&/^Ear/.test(o.name)&&!o.visible)bald=true});for(const f of bald?z.face:[...z.face,...z.lugs]){const o=new THREE.Mesh(f.geometry,gloom);o.frustumCulled=false;o.renderOrder=-2;h.add(o)}body.getObjectByName('head').add(h);extras.push(h);
   }
+  function lower(){
+    const low=!data.marks?.fullbeard&&['curlstache','gullstache'].some(k=>{const p=data.marks?.[k],q=markOf(k)[4];return p&&!barred(data.animal,k)&&Math.hypot(p[0]-q[0],p[1]-q[1])<.1});
+    body.getObjectByName('Mouth').traverse(o=>{if(!o.isMesh)return;const g=o.userData.flat??=o.geometry;o.geometry=low?drops[g.uuid]??=(()=>{const c=g.clone(),U=c.attributes.uv=c.attributes.uv.clone();for(let i=0;i<U.count;i++)U.setY(i,U.getY(i)-.15);return c})():g});
+  }
   function mark(k){
-    if(k==='shade'){shadeOn();return}const m=markOf(k),z=sizeOf(data.animal),big=markSize(data,k),p=data.marks[k],tex=new THREE.CanvasTexture(drawMark(k,data.markC?.[k]||m[2]));tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
-    const mt=new THREE.MeshStandardMaterial({map:tex,transparent:true,depthWrite:false,roughness:.95,polygonOffset:true,polygonOffsetFactor:-1});mt.userData.print=tex;trash.push(mt);const h=new THREE.Group();h.applyMatrix4(rest().clone().invert());
+    if(k==='shade'){shadeOn();return}const m=markOf(k);if(barred(data.animal,k)||m[7]===1&&data.acc.some(x=>['medmask','gasmask','foxmask'].includes(x)))return;const z=sizeOf(data.animal),big=markSize(data,k),p=data.marks[k],tex=new THREE.CanvasTexture(drawMark(k,data.markC?.[k]||m[2]));tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+    const mt=new THREE.MeshStandardMaterial({map:tex,transparent:true,depthWrite:false,roughness:.95,polygonOffset:true,polygonOffsetFactor:-1});if(m[7]){mt.polygonOffsetFactor=-4;mt.polygonOffsetUnits=-8;mt.normalMap=puffOf(k);mt.normalScale.set(1,1)}mt.userData.print=tex;trash.push(mt);const h=new THREE.Group();h.applyMatrix4(rest().clone().invert());
     paint[k]=[];for(const s of m[5]?[1,-1]:[1]){const g=decalOf(z,k,[p[0]*s,p[1]],null,big);if(!g)continue;const o=new THREE.Mesh(g,mt);if(s<0)g.attributes.uv.array.forEach((v,i,l)=>{if(!(i%2))l[i]=1-v});o.frustumCulled=false;o.renderOrder=markLow(data,k)?-1:1;h.add(o);paint[k].push([o,s])}
     body.getObjectByName('head').add(h);extras.push(h);
   }
-  function touch(ray){
+  function touch(ray,k){
     if(!body)return null;const m=bones.head.matrixWorld.clone().multiply(rest().clone().invert()).invert(),r=new THREE.Raycaster(ray.ray.origin.clone().applyMatrix4(m),ray.ray.direction.clone().transformDirection(m)),z=sizeOf(data.animal),h=r.intersectObjects(z.face,false)[0];if(!h)return null;
-    const p=h.point.sub(V(0,z.eyeY,z.deep));return[Math.atan2(p.x,p.z),Math.atan2(p.y,Math.hypot(p.x,p.z))];
+    const p=h.point.sub(V(0,z.eyeY,z.deep));return[Math.atan2(p.x,p.z),Math.atan2(p.y,Math.hypot(p.x,p.z))-(k?sag(z,k):0)];
   }
   function cover(a,color){
     const o=store['hoods/'+data.animal].clone(),mine={},bone=body.getObjectByName('head'),h=new THREE.Group();ownMats(o,mine);
@@ -570,7 +606,7 @@ function makeDoll(){
   }
   return{
     root,hit,gear:()=>extras,touch,
-    grab(ray){const p=touch(ray);if(!p)return null;let best=null,far=.24;for(const k in paint)for(const[,s]of paint[k]){const q=data.marks[k],d=Math.hypot(q[0]*s-p[0],q[1]-p[1]);if(d<far){far=d;best=[k,s]}}return best},
+    grab(ray){const p=touch(ray);if(!p)return null;let best=null,far=.24;for(const k in paint)for(const[,s]of paint[k]){const q=data.marks[k],d=Math.hypot(q[0]*s-p[0],q[1]+sag(sizeOf(data.animal),k)-p[1]);if(d<far){far=d;best=[k,s]}}return best},
     pinned:a=>pins[a]?.o,
     seize(rays){let best=null,far=1e9;for(const r of rays){for(const a in pins){const h=r.intersectObject(pins[a].o,true)[0];if(h&&h.distance<far){far=h.distance;best=a}}if(best)break}if(!best)return null;const was=data.move?.[best]||ZERO;return{a:best,was,at:null,q:was}},
     pull(g,ray){
@@ -594,7 +630,7 @@ function makeDoll(){
       data={...d};body.traverse(o=>{o.visible=!(bareOf(d)&&/^Head_(Pattern|Stripe)/.test(o.name))});vein.position.set(...vein.userData.at);paintFur(mats,d);
       for(const k in LAYERS){const n=wornOf(d,k),[c,p]=LAYERS[k];if(n!=='none')wear(fileOf(d,n),FIXED[n]||d[c]||'#ffffff',FIXED[n]?'plain':d[p]||'plain',k==='top'?UNDER[wornOf(d,'outer')]??.18:0)}
       if(collared(d))wear('sailorcollar',d.color,'plain',0);
-      for(const a of d.acc)hang(a,d.accC[a],hand);for(const k in d.marks||{})if(markOf(k))mark(k);
+      for(const a of d.acc)hang(a,d.accC[a],hand);lower();for(const k in d.marks||{})if(markOf(k))mark(k);
       if(d.acc.includes('backpack')&&['cat','lion','tiger'].includes(d.animal))body.traverse(o=>{if(/^Tail/.test(o.name)&&!o.isBone)o.visible=false});
       last=null;setFace();
     },

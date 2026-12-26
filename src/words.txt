@@ -740,9 +740,19 @@ H라인|Pencil|タイト|包臀裙
 번개|Lightning|いなずま|闪电
 꽃|Flower|花|花朵
 발바닥|Paw print|肉球|爪印
-눈꽃|Snowflake|雪の結晶|雪花
+눈꽃|Snow|雪の結晶|雪花
 바코드|Barcode|バーコード|条形码
 덩굴 문신|Vine tattoo|つるタトゥー|藤蔓纹身
+기본 수염|Mustache|口ひげ|小胡子
+풍성 수염|Bushy stache|ふさふさ口ひげ|浓密胡子
+말린 수염|Curly stache|カイゼルひげ|卷翘胡子
+갈매기 수염|Thin stache|かもめひげ|八字胡
+물결 수염|Wavy stache|なみなみひげ|波浪胡子
+염소 수염|Goatee|やぎひげ|山羊胡
+턱수염|Beard|あごひげ|络腮胡
+풍성 턱수염|Full beard|ふさふさあごひげ|浓密络腮胡
+구레나룻|Sideburns|もみあげ|鬓角
+짧은 턱수염|Chin beard|短いあごひげ|短胡须
 흰색|White|白|白色
 연회색|Light gray|ライトグレー|浅灰
 크림|Cream|クリーム|奶油色
