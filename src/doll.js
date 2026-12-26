@@ -289,7 +289,7 @@ const HAIR={
   goatee:'M-1,-38L30,-38Q36,-38 32,-30L4,48Q2,52 -1,52Z',
   chinbeard:'M-1,-22L44,-22Q52,-22 50,-12C44,18 22,32 -1,32Z',
   beard:'M-1,2C24,2 46,-12 61,-54C64,4 38,48 -1,50Z',
-  fullbeard:'M-1,-19C4,-25 8,-27 14,-25C32,-22 50,-32 61,-58C64,-30 60,-8 52,8L48,6L44,24L38,20L32,40L25,35L18,52L11,46L-1,62Z',
+  fullbeard:'M-1,-25C4,-27 8,-28 14,-26C32,-22 50,-32 61,-58C64,-30 60,-8 52,8L48,6L44,24L38,20L32,40L25,35L18,52L11,46L-1,62Z',
   sideburns:'M61,-54L38,-42C38,-16 30,16 12,40C40,40 62,0 61,-54Z'};
 const barred=(a,k)=>k==='curlstache'&&['cat','rabbit','dog','hamster','mouse'].includes(a),puffs={},drops={};
 function puffOf(k){
@@ -547,12 +547,12 @@ function makeDoll(){
   }
   function lower(){
     const low=!data.marks?.fullbeard&&['curlstache','gullstache'].some(k=>{const p=data.marks?.[k],q=markOf(k)[4];return p&&!barred(data.animal,k)&&Math.hypot(p[0]-q[0],p[1]-q[1])<.1});
-    body.getObjectByName('Mouth').traverse(o=>{if(!o.isMesh)return;const g=o.userData.flat??=o.geometry;o.geometry=low?drops[g.uuid]??=(()=>{const c=g.clone(),U=c.attributes.uv=c.attributes.uv.clone();for(let i=0;i<U.count;i++)U.setY(i,U.getY(i)-.15);return c})():g});
+    body.getObjectByName('Mouth').traverse(o=>{if(!o.isMesh)return;o.renderOrder=-.75;const g=o.userData.flat??=o.geometry;o.geometry=low?drops[g.uuid]??=(()=>{const c=g.clone(),U=c.attributes.uv=c.attributes.uv.clone();for(let i=0;i<U.count;i++)U.setY(i,U.getY(i)-.15);return c})():g});
   }
   function mark(k){
     if(k==='shade'){shadeOn();return}const m=markOf(k);if(barred(data.animal,k)||m[7]===1&&data.acc.some(x=>['medmask','gasmask','foxmask'].includes(x)))return;const z=sizeOf(data.animal),big=markSize(data,k),p=data.marks[k],tex=new THREE.CanvasTexture(drawMark(k,data.markC?.[k]||m[2]));tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
     const mt=new THREE.MeshStandardMaterial({map:tex,transparent:true,depthWrite:false,roughness:.95,polygonOffset:true,polygonOffsetFactor:-1});if(m[7]){mt.polygonOffsetFactor=-4;mt.polygonOffsetUnits=-8;mt.normalMap=puffOf(k);mt.normalScale.set(1,1)}mt.userData.print=tex;trash.push(mt);const h=new THREE.Group();h.applyMatrix4(rest().clone().invert());
-    paint[k]=[];for(const s of m[5]?[1,-1]:[1]){const g=decalOf(z,k,[p[0]*s,p[1]],null,big);if(!g)continue;const o=new THREE.Mesh(g,mt);if(s<0)g.attributes.uv.array.forEach((v,i,l)=>{if(!(i%2))l[i]=1-v});o.frustumCulled=false;o.renderOrder=markLow(data,k)?-1:1;h.add(o);paint[k].push([o,s])}
+    paint[k]=[];for(const s of m[5]?[1,-1]:[1]){const g=decalOf(z,k,[p[0]*s,p[1]],null,big);if(!g)continue;const o=new THREE.Mesh(g,mt);if(s<0)g.attributes.uv.array.forEach((v,i,l)=>{if(!(i%2))l[i]=1-v});o.frustumCulled=false;o.renderOrder=markLow(data,k)?m[7]?-.5:-1:1;h.add(o);paint[k].push([o,s])}
     body.getObjectByName('head').add(h);extras.push(h);
   }
   function touch(ray,k){
