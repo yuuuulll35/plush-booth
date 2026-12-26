@@ -187,7 +187,7 @@ const ico=k=>`<svg class="ln" viewBox="0 0 24 24" aria-hidden="true">${LINES[k]}
 const paint=(b,k,l,bare)=>{const h=k+l+bare;if(b.dataset.h===h)return;b.dataset.h=h;b.classList.toggle('bare',!!bare);b.innerHTML=ico(k)+(bare?'':`<span>${l}</span>`);if(bare){b.setAttribute('aria-label',l);b.title=l}else{b.removeAttribute('aria-label');b.removeAttribute('title')}};
 const sw=l=>`<button class="sw" data-v="on">${l}<i></i></button>`;
 const GAZES=[['front','정면'],['cam','카메라'],['up','위'],['down','아래'],['left','왼쪽'],['right','오른쪽']];
-const reel=(l,hidden='',chip=tx)=>{const go=(d,t)=>`<button class="hop" data-d="${d}" aria-label="${t}">${ico('next')}</button>`;return go(-1,'이전')+`<label><span></span><select>${hidden?`<option value="?" hidden>${hidden}</option>`:''}${l.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label>`+go(1,'다음')+l.map(o=>chip(...o)).join('')};
+const reel=(l,hidden='',chip=tx)=>{const go=(d,t)=>`<button class="hop" data-d="${d}" aria-label="${t}">${ico('next')}</button>`;return go(-1,'이전')+`<label><span></span><select>${hidden?`<option value="?" hidden disabled>${hidden}</option>`:''}${l.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label>`+go(1,'다음')+l.map(o=>chip(...o)).join('')};
 const squig='M5 25C10 8 15 8 19 19s10 9 16-8',inky=(w,c,x='')=>`<path d="${squig}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`,trail=c=>[[7,24],[20,16],[33,9]].map(([x,y])=>`<path transform="translate(${x-7} ${y-7})scale(.58)" d="${c}" fill="var(--red)"/>`).join('');
 const NIBPIC={pen:inky(4,'var(--red)'),marker:inky(10,'#d93a4e66'),edge:inky(9,'var(--red)')+inky(4.5,'#fff'),neon:inky(10,'#ff8fa355')+inky(6.5,'#ff6f88aa')+inky(2.6,'#fff'),dots:inky(5,'var(--red)','stroke-dasharray=".1 8.4"'),heart:trail('M12 20.500C4 14.500 3 10.500 4.800 7.800 7 4.800 10.600 5.800 12 8.500c1.400-2.700 5-3.700 7.200-.7 1.800 2.700.8 6.700-7.200 12.700z'),star:trail('M12 3.500l2.600 5.300 5.900.8-4.300 4.100 1 5.800-5.200-2.800-5.200 2.800 1-5.800-4.300-4.100 5.900-.8z'),rub:'<g transform="rotate(-35 20 18)"><rect x="7" y="11" width="26" height="14" rx="4.500" fill="#d9cfd3"/><path d="M19 11h9.500a4.500 4.500 0 0 1 4.500 4.500v5a4.500 4.500 0 0 1-4.500 4.500H19z" fill="var(--red)"/></g>'};
 const co=(list,name,base)=>(base?`<button class="co" data-v="" title="원래 색" aria-label="${name} 원래 색"><i></i></button>`:'')+list.map(h=>{const[l,c]=Array.isArray(h)?h:['',h];return`<button class="co" data-v="${c}" title="${l||name}" aria-label="${name} ${l||c}"><i style="background:${c}"></i></button>`}).join('')+`<label class="co own" title="직접 고르기"><i></i><input type="color" aria-label="${name} 직접 고르기"></label>`;
@@ -227,7 +227,7 @@ const IRIS=[['갈색','#7a4a32'],['회색','#7d7a88'],['파랑','#3f69b8'],['하
 const HOLD=[['머리','head'],['얼굴','face'],['손','hand']];
 const PAGES={
   dress:[['animal','동물',[row('animal','',ANIMALS.map(([k,l])=>ic(k,l,head(k))).join('')),row('fur','털색',co(FURN,'털색',1)),row('coat','',sw('이마 줄무늬')),row('coatC','줄무늬 색',co(FURN,'줄무늬 색'),()=>D().coat),row('ear','귀 안쪽',co(PTC,'귀 안쪽',1),()=>EAR_OWN[D().animal])]],
-    ['look','얼굴',[...subs('look',[['eye','눈'],['mark','얼굴 장식']]),row('eye','눈',EYES.map(([k,l])=>ic(k,l,svg(EYE_ICON[k]))).join(''),()=>seek.look==='eye',1),row('mark','얼굴 장식',MARKS.map(([k,l,c])=>ic(k,l,`<img src="${drawMark(k,c).toDataURL()}" alt="">`)).join(''),()=>seek.look==='mark',1)]],
+    ['look','얼굴',[...subs('look',[['eye','눈'],['mark','얼굴 장식']]),row('eye','눈',EYES.map(([k,l])=>ic(k,l,svg(EYE_ICON[k]))).join(''),()=>seek.look==='eye',1),row('mark','얼굴 장식',MARKS.map(([k,l,c])=>ic(k,l,`<img src="${drawMark(k,c,1).toDataURL()}" alt="">`)).join(''),()=>seek.look==='mark',1)]],
     ['sets','세트',[...subs('set',SETS.map(([g],n)=>['set'+n,g]),[-1,1].map(d=>`<button class="nudge" data-d="${d}" aria-label="${d<0?'이전':'다음'} 분류"></button>`).join('')),...SETS.map(([g,l],n)=>row('set'+n,g,l.map(([t],i)=>ic(g+'/'+i,t,thumb(g+t))).join(''),()=>seek.set==='set'+n,1))]],
     ['wear','옷',[...subs('wear',PARTS,concept),...[['top','상의',TOPS],['outer','아우터',OUTERS],['bottom','하의',BOTTOMS],['sock','양말',SOCKS],['shoe','신발',SHOES],['glove','장갑',GLOVES]].map(([k,t,l])=>row(k,t,l.map(([v,n])=>ic(v,n,v==='none'?svg(NONE_ICON):thumb(v))).join(''),()=>seek.wear===k&&!off(k),1)),none2,'<p class="none" id="noWear" hidden></p>']],
     ['acc','장식',[...subs('acc',PLACES.map(([t],n)=>['acc'+n,t]),concept),...PLACES.map(([t,...s],n)=>row('acc'+n,t,none()+ACCS.filter(x=>s.includes(x[2])&&(!x[4]||RIMS.includes(x[0]))).sort((a,b)=>RIMS.includes(b[0])-RIMS.includes(a[0])).map(([k,l])=>ic(k,l,thumb(k))).join(''),()=>seek.acc==='acc'+n,1)),none2]]],
@@ -270,7 +270,7 @@ for(const b of boxes){
   bo.observe(b);b.addEventListener('scroll',()=>edge(b),{passive:true});
   b.addEventListener('pointerdown',e=>{moved=false;if(e.pointerType==='mouse'&&e.button===0)hold={b,x:e.clientX,s:b.scrollLeft}});
   b.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
-  const sel=b.querySelector('select');if(sel)sel.onchange=()=>change(b.dataset.k,sel.value);
+  const sel=b.querySelector('select');if(sel)sel.onchange=()=>sel.value==='?'?sync():change(b.dataset.k,sel.value);
   b.onclick=e=>{const h=e.target.closest('.hop');if(h){const l=[...sel.options].filter(o=>!o.hidden),i=l.indexOf(sel.selectedOptions[0]),d=+h.dataset.d;change(b.dataset.k,l[i<0?(d>0?0:l.length-1):(i+d+l.length)%l.length].value);return}const o=e.target.closest('button[data-v]');if(o)change(b.dataset.k,o.dataset.v,true)};
   b.oninput=e=>{if(e.target.type==='color')change(b.dataset.k,e.target.value)};
 }
@@ -296,7 +296,13 @@ function sift(){
   dot('kindwear',k=>+(!off(k)&&wornOf(D(),k)!=='none'));dot('kindacc',k=>inPlace(+k.slice(3)).length);dot('kindprop',k=>[...document.querySelectorAll(`[data-k=${k}] [data-v]`)].filter(b=>b.dataset.v&&BIND[k].has(b.dataset.v)).length);dot('kindlook',k=>k==='mark'?Object.keys(D().marks).length:0);
 }
 document.querySelectorAll('.flt select').forEach(e=>e.onchange=()=>{seek.theme=e.value;sync();top0()});document.querySelectorAll('[data-all]').forEach(e=>e.onclick=()=>{seek.theme='all';sync()});
-addEventListener('speak',()=>{sync();resize()});document.fonts.ready.then(()=>foot());
+addEventListener('speak',()=>{sync();resize()});
+{const w=$('world'),l=$('lands'),open=v=>{l.hidden=!v;w.setAttribute('aria-expanded',v)};w.onclick=()=>open(l.hidden);
+addEventListener('speak',()=>{if(!l.hidden){const back=l.contains(document.activeElement);open(false);if(back)w.focus()}});
+addEventListener('pointerdown',e=>{if(!l.hidden&&!$('globe').contains(e.target))open(false)},true);
+$('globe').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('globe').contains(e.relatedTarget))open(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!l.hidden){open(false);w.focus()}})}
+document.fonts.ready.then(()=>foot());
 function sync(smooth){
   document.body.dataset.step=S.step;document.body.classList.toggle('one',S.one);$('last').textContent=S.one?'사진':'네컷';
   $('steps').querySelectorAll('button').forEach(b=>{b.toggleAttribute('aria-current',b.dataset.s===S.step);b.disabled=b.dataset.s==='strip'&&!done()});

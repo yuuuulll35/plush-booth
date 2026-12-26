@@ -300,10 +300,10 @@ function puffOf(k){
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u=(at(x-1,y)-at(x+1,y))*11,v=(at(x,y+1)-at(x,y-1))*11,l=Math.hypot(u,v,1),i=(y*N+x)*4;D[i]=127.5+u/l*127.5;D[i+1]=127.5+v/l*127.5;D[i+2]=127.5+127.5/l;D[i+3]=255}
   g.putImageData(out,0,0);const t=new THREE.CanvasTexture(a);t.anisotropy=4;return puffs[k]=t;
 }
-function drawMark(k,color){
-  const c=document.createElement('canvas');const X=markOf(k)[7]?4:1;c.width=c.height=128*X;const g=c.getContext('2d'),T=2*PI,L=(...p)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))},dot=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,T);g.fill()};
+function drawMark(k,color,small){
+  const c=document.createElement('canvas');const X=markOf(k)[7]&&!small?4:1;c.width=c.height=128*X;const g=c.getContext('2d'),T=2*PI,L=(...p)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))},dot=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,T);g.fill()};
   g.scale(X,X);g.fillStyle=g.strokeStyle=color;g.lineCap=g.lineJoin='round';
-  if(X>1){const w=k==='curlstache'?7:3;g.lineWidth=w;for(const s of[1,-1]){g.save();g.translate(64,64);g.scale(s,1);const q=new Path2D(HAIR[k]);if(w<7)g.fill(q);g.stroke(q);g.restore()}return c}
+  if(HAIR[k]){const w=k==='curlstache'?7:3;g.lineWidth=w;for(const s of[1,-1]){g.save();g.translate(64,64);g.scale(s,1);const q=new Path2D(HAIR[k]);if(w<7)g.fill(q);g.stroke(q);g.restore()}return c}
   if(k==='mole')dot(64,64,46);
   if(k==='freckles')for(const[x,y,r]of[[30,52,8],[58,40,7],[88,50,8],[44,78,7],[74,80,8],[102,76,6]])dot(x,y,r);
   if(k==='blush'){const q=g.createRadialGradient(64,64,6,64,64,60);const h=new THREE.Color(color).getHexString();q.addColorStop(0,`#${h}cc`);q.addColorStop(.55,`#${h}88`);q.addColorStop(1,`#${h}00`);g.fillStyle=q;g.fillRect(0,0,128,128)}

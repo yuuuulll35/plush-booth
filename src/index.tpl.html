@@ -37,7 +37,8 @@
 <body data-step="intro">
 <div class="app">
 <header><h1>Plush Booth</h1>
-<nav id="steps" aria-label="단계"><button data-s="dress"><i>1</i>꾸미기</button><button data-s="shoot"><i>2</i>촬영</button><button data-s="strip"><i>3</i><span id="last">네컷</span></button></nav></header>
+<nav id="steps" aria-label="단계"><button data-s="dress"><i>1</i>꾸미기</button><button data-s="shoot"><i>2</i>촬영</button><button data-s="strip"><i>3</i><span id="last">네컷</span></button></nav>
+<div id="globe"><button id="world" aria-label="언어" title="언어" aria-expanded="false" aria-controls="lands"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.200" ry="9"/><path d="M3.500 9h17M3.500 15h17"/></g></svg></button><div id="lands" role="group" aria-label="언어" hidden><button data-lang="ko" lang="ko">한국어</button><button data-lang="en" lang="en">English</button><button data-lang="ja" lang="ja">日本語</button><button data-lang="zh" lang="zh-CN">中文</button></div></div></header>
 <main class="stage" id="stage">
   <div class="view" id="view"><canvas id="cv" aria-label="꾸민 인형. 끌면 돌아가고 누르면 골라져요."></canvas>
     <div class="count" id="count" aria-live="assertive"></div><div class="flash" id="flash"></div>
