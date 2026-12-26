@@ -21,6 +21,7 @@
 | `tools/pack.mjs`, `tools/build.py` | 모델을 압축하고 `src/`를 `index.html` 하나로 묶는다 |
 | `tools/crew.py` | 로딩 화면의 2D 동물 그림 `src/crew.svg`를 만든다 |
 | `tools/thumbs.mjs` | 옷과 장식 고르기 그림 `thumbs.webp`를 만든다 |
+| `src/words.txt`, `src/lang.js` | 한국어, 영어, 일본어, 중국어(간체) 글자와 언어 바꾸기. 새 글자는 `한국어\|영어\|일본어\|중국어` 한 줄로 넣는다 |
 | `src/icons.js` | 아이콘과 색 목록 |
 
 `npm install` 뒤 `npm run build`를 하면 `models/`와 `index.html`이 만들어진다. 화면은 이 둘로 돌아간다.

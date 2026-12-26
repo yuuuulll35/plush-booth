@@ -222,7 +222,7 @@ const BIND={
   pose:{get:()=>cut().pose[S.sel],set:v=>{const c=cut(),i=S.sel;strike(c,i,v);if(PEACE.includes(v)&&!has(i,'hand'))c.prop[i]=[...c.prop[i],'vstick']}},dance:{get:()=>danceOn(cut(),S.sel)?cut().pose[S.sel]:'',set:v=>strike(cut(),S.sel,v||'front')},face:who('face'),gaze:who('gaze'),shot:{get:()=>moved3(cut())?'':cut().shot,set:v=>{Object.assign(cut(),{shot:v,zoom:0,px:0,py:0})}},bg:{get:()=>picOn?'pic':S.bg,set:v=>{if(v==='pic'){picOn=!!pic;return}picOn=false;S.bg=v}},
   ink:{get:()=>pen.color,set:v=>{pen.color=v;if(pen.nib==='rub')pen.nib=pen.last}},brush:{get:()=>pen.nib==='rub'?'rub':pen.brush,set:v=>{if(v==='rub'){pen.nib=v;return}pen.brush=v;if(pen.nib==='rub')pen.nib=pen.last}},nib:{get:()=>pen.nib,set:v=>{if(v!=='rub')pen.last=v;pen.nib=v}},focus:{get:()=>pen.focus,set:v=>{pen.focus=v}},
   count:{get:()=>S.one?'one':'four',set:v=>{S.one=v==='one';S.cut=0;pen.focus=S.one||!slim.matches?'all':'1';}},layout:frame('layout'),fcolor:frame('color'),font:frame('font'),dateOn:frame('dateOn')};
-const subs=(k,l,more='')=>['<div class="subs">',row('kind'+k,'',l.map(([v,n])=>`<button class="tx" data-v="${v}">${n}</button>`).join('')),more+'</div>'],concept='<label class="flt"><span>컨셉</span><select aria-label="컨셉으로 모아보기"><option value="all">모든 컨셉</option>'+THEMES.map(g=>`<option>${g}</option>`).join('')+'</select></label>',at=(t,k,v)=>()=>S.step==='dress'&&tab.dress===t&&(!k||seek[k]===v),none2='<p class="none" data-none hidden>이 컨셉에는 없어요. <button data-all>모두 보기</button></p>';
+const subs=(k,l,more='')=>['<div class="subs">',row('kind'+k,'',l.map(([v,n])=>`<button class="tx" data-v="${v}">${n}</button>`).join('')),more+'</div>'],concept='<label class="flt"><span>컨셉</span><select aria-label="컨셉으로 모아보기"><option value="all">모든 컨셉</option>'+THEMES.map(g=>`<option value="${g}">${g}</option>`).join('')+'</select></label>',at=(t,k,v)=>()=>S.step==='dress'&&tab.dress===t&&(!k||seek[k]===v),none2='<p class="none" data-none hidden>이 컨셉에는 없어요. <button data-all>모두 보기</button></p>';
 const IRIS=[['갈색','#7a4a32'],['회색','#7d7a88'],['파랑','#3f69b8'],['하늘','#4f9fd0'],['초록','#3f8a5c'],['보라','#7a55b0'],['분홍','#d85f8c'],['빨강','#c23340'],['호박','#d08a1e']];
 const HOLD=[['머리','head'],['얼굴','face'],['손','hand']];
 const PAGES={
@@ -295,6 +295,7 @@ function sift(){
   dot('kindwear',k=>+(!off(k)&&wornOf(D(),k)!=='none'));dot('kindacc',k=>inPlace(+k.slice(3)).length);dot('kindprop',k=>[...document.querySelectorAll(`[data-k=${k}] [data-v]`)].filter(b=>b.dataset.v&&BIND[k].has(b.dataset.v)).length);dot('kindlook',k=>k==='mark'?Object.keys(D().marks).length:0);
 }
 document.querySelectorAll('.flt select').forEach(e=>e.onchange=()=>{seek.theme=e.value;sync();top0()});document.querySelectorAll('[data-all]').forEach(e=>e.onclick=()=>{seek.theme='all';sync()});
+addEventListener('speak',()=>{sync();resize()});
 function sync(smooth){
   document.body.dataset.step=S.step;document.body.classList.toggle('one',S.one);$('last').textContent=S.one?'사진':'네컷';
   $('steps').querySelectorAll('button').forEach(b=>{b.toggleAttribute('aria-current',b.dataset.s===S.step);b.disabled=b.dataset.s==='strip'&&!done()});
@@ -326,7 +327,7 @@ function sync(smooth){
 let note='';
 function foot(){
   document.querySelectorAll('nav button').forEach(b=>slim.matches?b.setAttribute('aria-label',b.dataset.s==='strip'?'다음':'뒤로'):b.removeAttribute('aria-label'));
-  if(intro())return;seat();const g=$('go'),s=$('sub'),z=$('fresh'),same=isFresh(),b=running(),m=slim.matches,some=used().some(c=>c.photo);s.hidden=false;
+  if(intro())return;window.settle();seat();const g=$('go'),s=$('sub'),z=$('fresh'),same=isFresh(),b=running(),m=slim.matches,some=used().some(c=>c.photo);s.hidden=false;
   z.hidden=S.step!=='dress'||same&&!kept[D().home];if(!z.hidden)paint(z,same?'undo':'retry',same?'되돌리기':'초기화'),z.title=same?'이 친구 초기화 되돌리기':'이 친구 초기화',z.setAttribute('aria-label',z.title);
   if(S.step==='dress'){paint(s,'dice','랜덤');paint(g,m?'next':'camera',m?'다음':'촬영하러 가기')}
   else if(S.step==='shoot'){

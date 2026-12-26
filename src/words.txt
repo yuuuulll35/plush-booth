@@ -1,0 +1,761 @@
+단계|Steps|ステップ|步骤
+꾸미기|Dress up|きせかえ|装扮
+촬영|Shoot|撮影|拍照
+네컷|Photos|4カット|四格
+사진|Photo|写真|照片
+꾸민 인형. 끌면 돌아가고 누르면 골라져요.|Your plushies. Drag to turn, tap to pick one.|飾ったぬいぐるみ。ドラッグで回転、タップで選択。|装扮好的玩偶。拖动旋转，点击选择。
+얼굴에 붙은 장식은 끌어서 옮길 수 있어요|Drag face stickers to move them|顔のデコはドラッグで動かせます|脸上的装饰可以拖动调整位置
+정면으로|Face front|正面に戻す|转回正面
+춤추기|Dance|ダンス|跳舞
+인형|Plushies|ぬいぐるみ|玩偶
+화면을 끌 때|When you drag|ドラッグしたとき|拖动画面时
+돌리기|Turn|回す|旋转
+옮기기|Move|動かす|移动
+처음 위치로|Reset view|最初の位置に戻す|回到初始位置
+완성한 네컷 사진|Finished photo strip|完成した4カット写真|完成的四格照片
+낙서하는 곳|Drawing area|らくがきスペース|涂鸦区域
+펜 바꾸기|Change pen|ペンを変える|换笔
+되돌리기|Undo|元に戻す|撤销
+모두 지우기|Clear all|すべて消す|全部清除
+말랑한 인형 친구들을 꾸미고|Dress up squishy plush friends|ぷにぷにぬいぐるみを着せ替え|打扮软乎乎的玩偶朋友
+다 같이 네컷 사진을 찍어요!|and take photo strips together!|みんなで4カット写真を撮ろう！|一起来拍四格照片吧！
+인형 꾸미기|Dress up|ぬいぐるみをデコ|装扮玩偶
+동물, 옷, 장식을 마음대로 골라요|Pick any animal, outfit and extras|動物、服、アクセを自由に選べます|动物、衣服、饰品随心搭配
+포즈 잡기|Strike a pose|ポーズを決める|摆姿势
+컷마다 포즈, 표정, 거리를 맞춰요|Pose, face and distance per shot|カットごとにポーズや表情を調整|每一格都能调姿势、表情和远近
+네컷 찍기|Snap photos|4カットを撮る|拍四格
+프레임을 고르고 사진으로 저장해요|Choose a frame and save it|フレームを選んで写真を保存します|选好相框，保存成照片
+꾸미러 가기|Start dressing up|きせかえスタート|开始装扮
+언어|Language|言語|语言
+부스 커튼을 걷고 있어요|Opening the booth curtain|ブースのカーテンを開けています|正在拉开帘子
+다시 불러오기|Reload|再読み込み|重新加载
+패널 펼치기|Expand panel|パネルを広げる|展开面板
+패널 접기|Collapse panel|パネルをたたむ|收起面板
+컷 고르기|Choose a shot|カットを選ぶ|选择照片格
+모두 다시 찍기|Retake all|全部撮り直す|全部重拍
+다시 해 볼까요?|Go again?|もう一度やってみる？|要再来一次吗？
+닫기|Close|閉じる|关闭
+다시 찍기|Retake|撮り直す|重拍
+처음부터|Start over|最初から|从头开始
+사진은 먼저 저장해 두세요.|Save your photo first.|先に写真を保存してください。|请先保存照片。
+이 친구를 초기화할까요?|Reset this plushie?|この子をリセットしますか？|要重置这只玩偶吗？
+취소|Cancel|キャンセル|取消
+초기화|Reset|リセット|重置
+완성한 사진|Finished photo|完成した写真|完成的照片
+어서 와요!|Welcome!|いらっしゃい！|欢迎光临！
+같이 사진 찍을 친구부터 골라 볼까요?|Let's pick a friend for the photos|一緒に撮るお友だちを選ぼう|先选一位一起拍照的朋友吧
+이 브라우저에서는 3D 화면을 열 수 없어요. 크롬이나 사파리에서 열어 주세요.|This browser can't show 3D. Please open the page in Chrome or Safari.|このブラウザでは3Dを表示できません。ChromeかSafariで開いてください。|此浏览器无法显示3D画面，请用Chrome或Safari打开。
+페이지를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 불러와 주세요.|The page didn't load. Check your connection and reload.|ページを読み込めませんでした。通信状況を確認して再読み込みしてください。|页面加载失败，请检查网络后重新加载。
+조금 오래 걸리고 있어요. 잠시만 기다려 주세요|Taking a little longer. Please wait a moment|少し時間がかかっています。もう少しお待ちください|加载时间有点长，请稍等一下
+아직 다 불러오지 못했어요. 다시 불러와 주세요.|Still not loaded. Please reload.|まだ読み込めていません。再読み込みしてください。|还没有加载完，请重新加载。
+가늘게|Thin|細い|细
+보통|Medium|ふつう|中
+굵게|Thick|太い|粗
+지우개|Eraser|消しゴム|橡皮
+전신|Full body|全身|全身
+상반신|Waist up|上半身|半身
+얼굴|Face|顔|脸部
+JPG나 PNG 사진만 쓸 수 있어요.|Only JPG or PNG photos work.|JPGかPNGの写真だけ使えます。|只能使用JPG或PNG照片。
+친구를 데려오고 있어요|Bringing your friend|お友だちを連れてきています|正在把朋友接过来
+옷 갈아입고 있어요|Getting changed|お着替え中です|正在换衣服
+장식을 달고 있어요|Putting on accessories|アクセをつけています|正在戴饰品
+소품을 챙기고 있어요|Grabbing the props|小物を準備しています|正在准备道具
+찰칵!|Click!|カシャッ！|咔嚓！
+인형을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 골라 주세요.|That didn't load. Check your connection and pick again.|読み込めませんでした。通信状況を確認してもう一度選んでください。|加载失败，请检查网络后重新选择。
+정면|Front|正面|正面
+카메라|Camera|カメラ|相机
+위|Up|上|上
+아래|Down|下|下
+왼쪽|Left|左|左
+오른쪽|Right|右|右
+이전|Previous|前へ|上一个
+다음|Next|次へ|下一步
+뒤로|Back|戻る|返回
+원래 색|Original color|元の色|原色
+직접 고르기|Pick a color|色を選ぶ|自选颜色
+없음|None|なし|无
+상의|Tops|トップス|上衣
+아우터|Outer|アウター|外套
+하의|Bottoms|ボトムス|下装
+양말|Socks|靴下|袜子
+신발|Shoes|靴|鞋子
+장갑|Gloves|手袋|手套
+기본|Basic|ふつう|普通
+형광펜|Marker|蛍光ペン|荧光笔
+테두리펜|Outline|ふちペン|描边笔
+네온펜|Neon|ネオン|霓虹笔
+점선|Dotted|点線|虚线
+하트|Heart|ハート|爱心
+별|Star|星|星星
+컨셉|Theme|テーマ|主题
+컨셉으로 모아보기|Filter by theme|テーマで絞り込む|按主题筛选
+모든 컨셉|All themes|すべてのテーマ|全部主题
+이 컨셉에는 없어요.|Nothing in this theme.|このテーマにはありません。|这个主题里没有。
+모두 보기|Show all|すべて見る|查看全部
+갈색|Brown|茶色|棕色
+회색|Gray|グレー|灰色
+파랑|Blue|青|蓝色
+하늘|Sky blue|水色|天蓝
+초록|Green|緑|绿色
+보라|Purple|紫|紫色
+분홍|Pink|ピンク|粉色
+빨강|Red|赤|红色
+호박|Amber|琥珀|琥珀色
+머리|Head|頭|头部
+손|Hands|手|手部
+동물|Animal|動物|动物
+털색|Fur color|毛の色|毛色
+이마 줄무늬|Forehead stripes|おでこのしま模様|额头条纹
+줄무늬 색|Stripe color|しま模様の色|条纹颜色
+귀 안쪽|Inner ears|耳の内側|耳朵内侧
+눈|Eyes|目|眼睛
+얼굴 장식|Stickers|顔デコ|脸部装饰
+세트|Sets|セット|套装
+이전 분류|Previous category|前のカテゴリ|上一类
+다음 분류|Next category|次のカテゴリ|下一类
+옷|Clothes|服|衣服
+장식|Extras|アクセ|饰品
+포즈|Pose|ポーズ|姿势
+표정|Face|表情|表情
+시선|Gaze|目線|视线
+춤|Dance|ダンス|舞蹈
+춤추는 중|Dancing|ダンス中|跳舞中
+안 추기|No dance|踊らない|不跳舞
+소품|Props|小物|道具
+거리|Zoom|距離|远近
+직접 맞춤|Custom|カスタム|自定义
+멀리|Far|遠く|远
+가까이|Near|近く|近
+위아래 위치|Vertical position|上下の位置|上下位置
+좌우 위치|Horizontal position|左右の位置|左右位置
+배경|Backdrop|背景|背景
+사진 넣기|Add photo|写真を入れる|添加照片
+내 사진 배경|My photo backdrop|自分の写真の背景|我的照片背景
+낙서|Draw|らくがき|涂鸦
+펜 색|Pen color|ペンの色|笔的颜色
+펜 종류|Pen type|ペンの種類|笔的种类
+펜 굵기|Pen size|ペンの太さ|笔的粗细
+크게 보기|Enlarge|拡大|放大查看
+전체|All|全体|全部
+글자|Text|文字|文字
+문구|Message|メッセージ|文案
+이름이나 한마디|A name or a few words|名前やひとこと|名字或一句话
+글씨|Font|書体|字体
+손글씨|Handwritten|手書き|手写
+날짜 넣기|Add date|日付を入れる|加上日期
+날짜|Date|日付|日期
+프레임|Frame|フレーム|相框
+프레임 색|Frame color|フレームの色|相框颜色
+모양|Layout|形|样式
+세로 네 칸|4 in a row|縦4コマ|竖排四格
+두 칸씩|2 x 2|2×2|两列
+소매 걷기|Roll up sleeves|袖をまくる|卷起袖子
+색|Color|色|颜色
+무늬|Pattern|柄|花纹
+처음 색|First color|最初の色|最初的颜色
+옷 색 처음 색|First clothes color|服の最初の色|衣服最初的颜色
+옷 색|Clothes color|服の色|衣服颜色
+눈 색|Eye color|目の色|眼睛颜色
+왼쪽 눈|Left eye|左目|左眼
+오른쪽 눈|Right eye|右目|右眼
+눈 색 방식|Eye color mode|目の色の設定|眼睛颜色方式
+양쪽 다르게|Odd eyes|左右別々|左右不同
+위치|Position|位置|位置
+스티커 색|Sticker color|ステッカーの色|贴纸颜色
+눈 아래로|Below the eyes|目の下に|放到眼睛下层
+왼쪽으로|Move left|左へ|向左
+오른쪽으로|Move right|右へ|向右
+위로|Move up|上へ|向上
+아래로|Move down|下へ|向下
+처음 자리|First position|最初の位置|最初的位置
+올려쓰기|Wear on head|頭にのせる|推到头上
+장식 색|Accessory color|アクセの色|饰品颜色
+종류|Type|種類|种类
+네 컷|4 shots|4枚|四格
+한 컷|1 shot|1枚|单张
+지금 입은 상의가 한 벌 옷이라 하의가 따로 없어요.|This top is a one-piece, so there's no separate bottom.|今のトップスはつなぎの服なので、ボトムスは選べません。|现在穿的是连身衣，没有单独的下装。
+친구 추가|Add friend|友だち追加|添加朋友
+고른 친구 빼기|Remove this friend|選んだ子を外す|移除选中的朋友
+같이 낄 수 있어요|Can be worn together|一緒につけられます|可以一起佩戴
+옅게|Light|うすく|淡
+진하게|Dark|濃く|浓
+작게|Small|小さく|小
+크게|Large|大きく|大
+이 친구 초기화|Reset this plushie|この子をリセット|重置这只玩偶
+이 친구 초기화 되돌리기|Undo this reset|リセットを元に戻す|撤销重置
+랜덤|Random|ランダム|随机
+촬영하러 가기|Go shoot|撮影へ進む|去拍照
+멈추기|Stop|止める|停止
+사진 보기|View photo|写真を見る|查看照片
+네컷 보기|View strip|4カットを見る|查看四格
+이 컷 다시 찍기|Retake this|このカットを撮り直す|重拍这一格
+이어서 찍기|Continue|続きを撮る|继续拍
+촬영 시작|Start|撮影スタート|开始拍摄
+다시 하기|Again|もう一度|再来一次
+저장|Save|保存|保存
+이미지 저장|Save image|画像を保存|保存图片
+컷을 눌러 다시 찍을 수 있어요.|Tap a shot to retake it.|カットを押すと撮り直せます。|点击照片格可以重拍。
+털색, 얼굴, 옷, 장식이 모두 처음으로 돌아가요.|Fur, face, clothes and extras all go back to the start.|毛の色、顔、服、アクセがすべて最初に戻ります。|毛色、脸部、衣服、饰品都会恢复到最初。
+다른 친구는 그대로예요.|Your other friends stay as they are.|ほかの子はそのままです。|其他朋友不受影响。
+짜잔, 완성이에요!|Ta-da, all done!|じゃーん、完成！|锵锵，完成啦！
+짜잔, 저장했어요!|Ta-da, saved!|じゃーん、保存しました！|锵锵，保存好啦！
+사진 저장|Save photo|写真を保存|保存照片
+공유하기|Share|シェア|分享
+다시 저장|Save again|もう一度保存|再次保存
+고양이|Cat|ネコ|猫咪
+토끼|Rabbit|ウサギ|兔子
+곰|Bear|クマ|小熊
+강아지|Dog|イヌ|小狗
+여우|Fox|キツネ|狐狸
+늑대|Wolf|オオカミ|狼
+햄스터|Hamster|ハムスター|仓鼠
+쥐|Mouse|ネズミ|老鼠
+사자|Lion|ライオン|狮子
+호랑이|Tiger|トラ|老虎
+랫서판다|Red panda|レッサーパンダ|小熊猫
+수달|Otter|カワウソ|水獭
+사슴|Deer|シカ|小鹿
+고슴도치|Hedgehog|ハリネズミ|刺猬
+펭귄|Penguin|ペンギン|企鹅
+단추눈|Button|ボタン目|纽扣眼
+점눈|Dot|点目|豆豆眼
+ㅍㅍ눈|Half-lid|ジト目|半睁眼
+웃는눈|Smiling|にっこり|笑眼
+실눈|Narrow|糸目|眯眯眼
+티셔츠|T-shirt|Tシャツ|T恤
+맨투맨|Sweatshirt|スウェット|卫衣
+후드티|Hoodie|パーカー|连帽衫
+니트|Knit|ニット|针织衫
+오버핏|Oversized|オーバーサイズ|宽松款
+셔츠|Shirt|シャツ|衬衫
+블라우스|Blouse|ブラウス|罩衫
+세일러|Sailor|セーラー|水手服
+프릴 상의|Frilly top|フリルトップス|荷叶边上衣
+둥근 깃|Round collar|丸えり|圆领
+프릴|Frill|フリル|荷叶边
+카페|Cafe|カフェ|咖啡厅
+차이나|Chinese|チャイナ|中式
+트레이닝|Tracksuit|トレーニング|运动服
+저지|Jersey|ジャージ|运动外套
+집업|Zip-up|ジップアップ|拉链衫
+원피스|Dress|ワンピース|连衣裙
+마린|Marine|マリン|海军风
+점프수트|Jumpsuit|つなぎ|连体裤
+오피스|Office|オフィス|职场
+이브닝|Evening|イブニング|晚礼服
+파티|Party|パーティー|派对
+슬림|Slim|スリム|修身
+동물 잠옷|Animal PJs|着ぐるみ|动物睡衣
+진저맨|Gingerbread|ジンジャーマン|姜饼人
+눈사람|Snowman|雪だるま|雪人
+산타 상의|Santa top|サンタトップス|圣诞上衣
+엘프 상의|Elf top|エルフトップス|精灵上衣
+눈꽃 니트|Snow knit|雪柄ニット|雪花毛衣
+산타|Santa|サンタ|圣诞老人
+산타 숄더|Off-shoulder Santa|肩出しサンタ|露肩圣诞装
+성탄절|Xmas|聖夜|圣诞夜
+트리|Tree|ツリー|圣诞树
+선물상자|Gift box|プレゼント|礼物盒
+방울|Bells|ベル|铃铛
+천사|Angel|天使|天使
+크롭티|Crop top|クロップド|短款上衣
+저고리|Jeogori|チョゴリ|韩服上衣
+수술복|Scrubs|手術着|手术服
+폴로 셔츠|Polo shirt|ポロシャツ|Polo衫
+체육복|Gym wear|体操着|体操服
+축구복|Soccer kit|サッカー|足球服
+농구복|Basketball kit|バスケ|篮球服
+야구 셔츠|Baseball shirt|野球シャツ|棒球服
+치어 톱|Cheer top|チアトップス|啦啦队上衣
+래시가드|Rash guard|ラッシュガード|防晒泳衣
+볼가운|Ball gown|ボールガウン|蓬蓬婚纱
+프린세스|Princess|プリンセス|公主款
+머메이드|Mermaid|マーメイド|鱼尾款
+미니|Mini|ミニ|短款
+아이돌|Idol|アイドル|偶像
+오프숄더|Off-shoulder|オフショル|露肩
+언밸런스|Asymmetric|アシメ|不对称
+베이비돌|Babydoll|ベビードール|娃娃裙
+한복|Hanbok|韓服|韩服
+곤룡포|Royal robe|王の韓服|韩式龙袍
+도포|Dopo|トポ|韩式道袍
+기모노|Kimono|着物|和服
+한푸|Hanfu|漢服|汉服
+치파오|Qipao|チャイナドレス|旗袍
+아오자이|Ao dai|アオザイ|奥黛
+사리|Sari|サリー|纱丽
+아바야|Abaya|アバヤ|阿拉伯长袍
+간호사|Nurse|ナース|护士
+수녀복|Nun habit|修道服|修女服
+마법사|Wizard|魔法使い|魔法师
+광대|Jester|道化師|小丑
+삐에로|Pierrot|ピエロ|皮埃罗
+프릴 광대|Frilly clown|フリルピエロ|荷叶边小丑
+갑옷|Armor|よろい|盔甲
+닌자|Ninja|忍者|忍者
+발레복|Ballet|バレエ衣装|芭蕾裙
+피겨|Skating|フィギュア|花滑
+수박|Watermelon|スイカ|西瓜
+수영복|Swimsuit|水着|泳衣
+프릴 수영|Frilly swim|フリル水着|荷叶边泳衣
+세라 수영|Sailor swim|セーラー水着|水手泳衣
+웨트슈트|Wetsuit|ウェットスーツ|潜水服
+파스텔|Pastel|パステル|马卡龙色
+비비드|Vivid|ビビッド|亮彩
+하라주쿠|Harajuku|原宿|原宿
+스위트|Sweet|スイート|甜美
+리본 프릴|Ribbon frill|リボンフリル|蝴蝶结荷叶边
+핑크 세라|Pink sailor|ピンクセーラー|粉色水手服
+클래식|Classic|クラシック|经典
+다크 프릴|Dark frill|ダークフリル|暗黑荷叶边
+토시 탑|Sleeve top|アームカバートップス|袖套上衣
+하트 탑|Heart top|ハートトップス|爱心上衣
+스트랩 탑|Strap top|ストラップトップス|绑带上衣
+배색 후드|Two-tone hood|配色パーカー|撞色连帽衫
+하트 저지|Heart jersey|ハートジャージ|爱心运动衣
+숄 니트|Shawl knit|ショールニット|披肩毛衣
+프릴 니트|Frill knit|フリルニット|荷叶边毛衣
+트임 후드|Slit hoodie|スリットパーカー|开衩连帽衫
+크롭 후드|Crop hoodie|短丈パーカー|短款连帽衫
+하트 티|Heart tee|ハートTシャツ|爱心T恤
+하트 조끼|Heart vest|ハートベスト|爱心背心
+가디건|Cardigan|カーディガン|开衫
+니트 조끼|Knit vest|ニットベスト|针织背心
+볼레로|Bolero|ボレロ|短外套
+코트|Coat|コート|大衣
+트렌치|Trench|トレンチ|风衣
+패딩|Puffer|ダウン|羽绒服
+항공점퍼|Bomber|MA-1|飞行夹克
+라이더|Biker|ライダース|机车夹克
+후리스|Fleece|フリース|抓绒衣
+블레이저|Blazer|ブレザー|西式校服外套
+정장 재킷|Suit jacket|スーツ上着|西装外套
+가쿠란|Gakuran|学ラン|立领校服
+오픈 교복|Open gakuran|前開き学ラン|敞开立领校服
+오픈 저지|Open jersey|前開きジャージ|敞开运动外套
+오픈 집업|Open zip-up|前開きジップ|敞开拉链衫
+브이넥|V-neck|Vネック|V领
+코르셋|Corset|コルセット|束腰
+케이프|Capelet|ケープ|小披肩
+망토|Cape|マント|斗篷
+정장 조끼|Suit vest|スーツベスト|西装马甲
+연미복|Tailcoat|燕尾服|燕尾服
+털 망토|Fur cape|ファーマント|毛绒斗篷
+무대 재킷|Stage jacket|ステージジャケット|舞台夹克
+무대 코트|Stage coat|ステージコート|舞台大衣
+테크 재킷|Tech jacket|テックジャケット|机能夹克
+퍼 코트|Fur coat|ファーコート|皮草大衣
+야구 점퍼|Varsity|スタジャン|棒球外套
+데님 재킷|Denim jacket|デニムジャケット|牛仔外套
+더플코트|Duffle coat|ダッフルコート|牛角扣大衣
+후드집업|Zip hoodie|ジップパーカー|拉链连帽衫
+가운|White coat|白衣|白大褂
+경찰 셔츠|Police shirt|警官シャツ|警察衬衫
+제복 재킷|Uniform jacket|制服ジャケット|制服外套
+군복 재킷|Army jacket|軍服ジャケット|军装外套
+전술 조끼|Tactical vest|タクティカルベスト|战术背心
+방화복|Fire coat|防火服|消防服
+로브|Robe|ローブ|长袍
+하오리|Haori|羽織|羽织
+해적 코트|Pirate coat|海賊コート|海盗大衣
+왕자 코트|Prince coat|王子コート|王子大衣
+서커스|Circus|サーカス|马戏团
+털 조끼|Fur vest|ファーベスト|毛绒背心
+후드 조끼|Hood vest|フードベスト|连帽背心
+호피 재킷|Leopard jacket|ヒョウ柄ジャケット|豹纹外套
+배색 니트|Two-tone knit|配色ニット|撞色针织
+바람막이|Windbreaker|ウインドブレーカー|防风衣
+반바지|Shorts|ショートパンツ|短裤
+긴바지|Pants|長ズボン|长裤
+치마|Skirt|スカート|裙子
+저지 치마|Jersey skirt|ジャージスカート|运动裙
+미니 주름|Mini pleats|ミニプリーツ|迷你百褶裙
+플리츠|Pleated|プリーツ|百褶裙
+H라인|Pencil|タイト|包臀裙
+롱스커트|Long skirt|ロング|长裙
+멜빵바지|Overalls|オーバーオール|背带裤
+교복바지|Uniform pants|制服ズボン|制服裤
+와이드|Wide leg|ワイド|阔腿裤
+프릴 치마|Frill skirt|フリルスカート|荷叶边裙
+레이어드|Layered|レイヤード|叠穿
+하이 치마|High waist|ハイウエスト|高腰裙
+패니어|Petticoat|パニエ|裙撑
+조거|Joggers|ジョガー|束脚裤
+카고|Cargo|カーゴ|工装裤
+방화 바지|Fire pants|防火ズボン|消防裤
+하카마|Hakama|袴|袴
+데코 치마|Deco skirt|デコスカート|缀饰裙
+티어드|Tiered|ティアード|蛋糕裙
+배색 카고|Two-tone cargo|配色カーゴ|撞色工装裤
+핫팬츠|Hot pants|ホットパンツ|热裤
+벌룬 바지|Balloon pants|バルーンパンツ|灯笼裤
+하이삭스|Knee socks|ハイソックス|高筒袜
+루즈삭스|Loose socks|ルーズソックス|堆堆袜
+줄무늬|Stripes|しましま|条纹
+스타킹|Tights|タイツ|丝袜
+프릴 삭스|Frill socks|フリルソックス|荷叶边袜
+가터|Garter|ガーター|吊带袜
+레그워머|Leg warmers|レッグウォーマー|腿套
+통굽 구두|Platforms|厚底靴|厚底鞋
+메리제인|Mary Janes|メリージェーン|玛丽珍鞋
+스니커즈|Sneakers|スニーカー|运动鞋
+부츠|Boots|ブーツ|靴子
+롱부츠|Long boots|ロングブーツ|长靴
+커프스|Cuffs|カフス|袖口
+팔토시|Arm warmers|アームカバー|袖套
+냥 장갑|Paw gloves|肉球手袋|猫爪手套
+민무늬|Plain|無地|纯色
+체크|Check|チェック|格子
+격자|Grid|格子|方格
+타탄|Tartan|タータン|苏格兰格
+글렌체크|Glen check|グレンチェック|格伦格
+레이스|Lace|レース|蕾丝
+다마스크|Damask|ダマスク|大马士革
+플라워|Floral|花柄|碎花
+땡땡이|Dots|水玉|波点
+카모|Camo|迷彩|迷彩
+아가일|Argyle|アーガイル|菱格
+리본|Ribbon|リボン|蝴蝶结
+왕관|Crown|王冠|皇冠
+안경|Glasses|メガネ|眼镜
+목도리|Scarf|マフラー|围巾
+나비타이|Bow tie|蝶ネクタイ|领结
+풍선|Balloon|風船|气球
+별 지팡이|Star wand|星ステッキ|星星魔杖
+비니|Beanie|ニット帽|毛线帽
+무지개|Rainbow|レインボー|彩虹
+폭탄머리|Afro|アフロ|爆炸头
+바나나|Banana|バナナ|香蕉
+캡모자|Cap|キャップ|鸭舌帽
+베레모|Beret|ベレー帽|贝雷帽
+귀마개|Earmuffs|耳当て|耳罩
+헤드폰|Headphones|ヘッドホン|耳机
+머플러|Muffler|ストール|长围巾
+목걸이|Necklace|ネックレス|项链
+벨트|Belt|ベルト|腰带
+시계|Watch|腕時計|手表
+백팩|Backpack|リュック|双肩包
+핸드백|Handbag|ハンドバッグ|手提包
+토트백|Tote bag|トートバッグ|托特包
+숄더백|Shoulder bag|ショルダーバッグ|单肩包
+크로스백|Crossbody|斜めがけバッグ|斜挎包
+넥타이|Necktie|ネクタイ|领带
+교복 리본|Uniform bow|制服リボン|制服领结
+세라 리본|Sailor bow|セーラーリボン|水手领结
+볼로타이|Bolo tie|ループタイ|波洛领带
+니트 묶기|Tied knit|腰巻きニット|腰间系毛衣
+복대|Sash|サッシュ|腰封
+머리 프릴|Maid band|ホワイトブリム|女仆发带
+보닛|Bonnet|ボンネット|蕾丝软帽
+큰 리본|Big ribbon|大きなリボン|大蝴蝶结
+미니 모자|Mini hat|ミニハット|迷你礼帽
+베일|Veil|ベール|头纱
+옆 리본|Side bows|サイドリボン|侧边蝴蝶结
+큰 옆 리본|Big side bows|大サイドリボン|大侧蝴蝶结
+스티커|Stickers|ステッカー|贴纸
+꽃 장식|Flower|花飾り|花朵装饰
+자보|Jabot|ジャボ|荷叶领饰
+초커|Choker|チョーカー|颈圈
+브로치|Brooch|ブローチ|胸针
+십자가|Cross|十字架|十字架
+회중시계|Pocket watch|懐中時計|怀表
+앞치마|Apron|エプロン|围裙
+반앞치마|Half apron|腰エプロン|半身围裙
+등 리본|Back bow|背中リボン|背后蝴蝶结
+노리개|Norigae|ノリゲ|韩式佩饰
+체인|Chain|チェーン|链子
+하네스|Harness|ハーネス|绑带
+하트 벨트|Heart belt|ハートベルト|爱心腰带
+리본 초커|Bow choker|リボンチョーカー|蝴蝶结颈圈
+하트 체인|Heart chain|ハートチェーン|爱心链
+타월|Towel|タオル|毛巾
+사원증|ID badge|社員証|工牌
+진주|Pearls|パール|珍珠
+귀걸이|Earrings|イヤリング|耳环
+퍼 숄|Fur shawl|ファーショール|皮草披肩
+판다|Panda|パンダ|熊猫
+공룡|Dinosaur|恐竜|恐龙
+상어|Shark|サメ|鲨鱼
+유니콘|Unicorn|ユニコーン|独角兽
+코알라|Koala|コアラ|考拉
+루돌프|Rudolph|ルドルフ|驯鹿鲁道夫
+솜 꼬리|Pom tail|ぽんぽん尻尾|绒球尾巴
+냥 꼬리|Cat tail|ネコ尻尾|猫尾巴
+여우 꼬리|Fox tail|キツネ尻尾|狐狸尾巴
+늑대 꼬리|Wolf tail|オオカミ尻尾|狼尾巴
+공룡 꼬리|Dino tail|恐竜尻尾|恐龙尾巴
+상어 꼬리|Shark tail|サメ尻尾|鲨鱼尾巴
+말 꼬리|Horse tail|馬の尻尾|马尾巴
+천사 날개|Angel wings|天使の羽|天使翅膀
+리본 방울|Bow bell|リボン鈴|蝴蝶结铃铛
+티아라|Tiara|ティアラ|头冠
+화관|Flower crown|花冠|花环
+면사포|Bridal veil|花嫁ベール|新娘头纱
+장교모|Officer cap|将校帽|军官帽
+경찰모|Police cap|警官帽|警帽
+기장 모자|Pilot cap|機長帽|机长帽
+간호 모자|Nurse cap|ナースキャップ|护士帽
+수술모|Surgical cap|手術帽|手术帽
+소방모|Fire helmet|消防帽|消防帽
+해군모|Navy cap|水兵帽|海军帽
+탐정모|Detective hat|探偵帽|侦探帽
+갓|Gat|カッ|韩式纱帽
+익선관|Royal cap|王の冠帽|翼善冠
+해적모|Pirate hat|海賊帽|海盗帽
+마법 모자|Wizard hat|魔法帽|魔法帽
+광대 모자|Jester hat|道化帽|小丑帽
+고깔|Cone hat|とんがり帽|尖顶帽
+바이킹|Viking|バイキング|维京人
+고글|Goggles|ゴーグル|护目镜
+수영모|Swim cap|水泳帽|泳帽
+마스크|Mask|マスク|口罩
+여우 가면|Fox mask|狐面|狐狸面具
+가면|Eye mask|仮面|假面
+방독면|Gas mask|ガスマスク|防毒面具
+외알 안경|Monocle|片メガネ|单片眼镜
+반무테|Half-rim|ハーフリム|半框眼镜
+물안경|Swim goggles|水中メガネ|泳镜
+스노클|Snorkel|シュノーケル|浮潜镜
+흰 안대|White patch|白い眼帯|白色眼罩
+하트 안대|Heart patch|ハート眼帯|爱心眼罩
+해적 안대|Pirate patch|海賊眼帯|海盗眼罩
+장미 안대|Rose patch|バラ眼帯|玫瑰眼罩
+청진기|Stethoscope|聴診器|听诊器
+메달|Medal|メダル|奖牌
+호루라기|Whistle|ホイッスル|哨子
+배지|Badge|バッジ|徽章
+부토니에|Boutonniere|ブートニア|胸花
+오리 튜브|Duck float|アヒル浮き輪|鸭子泳圈
+줄 튜브|Swim ring|しま浮き輪|条纹泳圈
+박쥐 날개|Bat wings|コウモリの羽|蝙蝠翅膀
+수면안대|Sleep mask|アイマスク|睡眠眼罩
+안대|Eye patch|眼帯|眼罩
+반창고|Band-aid|ばんそうこう|创可贴
+빨간 코|Red nose|赤い鼻|红鼻子
+루돌프 코|Rudolph nose|トナカイの鼻|驯鹿鼻子
+별 핀|Star pin|星ピン|星星发夹
+하트 핀|Heart pin|ハートピン|爱心发夹
+눈꽃 핀|Snow pin|雪ピン|雪花发夹
+홀리 핀|Holly pin|ひいらぎピン|冬青发夹
+실크햇|Top hat|シルクハット|高礼帽
+큰 별|Big star|大きな星|大星星
+꼬마전구|Fairy lights|豆電球|小彩灯
+방울 리본|Bell bow|鈴リボン|铃铛蝴蝶结
+엘프 모자|Elf hat|エルフ帽|精灵帽
+사슴뿔|Antlers|トナカイの角|鹿角
+사탕 봉|Candy cane|杖キャンディ|拐杖糖
+리스|Wreath|リース|圣诞花环
+미니 트리|Mini tree|ミニツリー|迷你圣诞树
+스노우볼|Snow globe|スノードーム|水晶球
+촛불|Candle|キャンドル|蜡烛
+브이 봉|Peace stick|ピース棒|剪刀手棒
+하트 봉|Heart stick|ハート棒|爱心棒
+말풍선|Speech bubble|ふきだし|对话气泡
+꽃다발|Bouquet|花束|花束
+케이크|Cake|ケーキ|蛋糕
+곰인형|Teddy bear|テディベア|玩具熊
+마이크|Mic|マイク|麦克风
+응원봉|Light stick|ペンライト|应援棒
+휴대폰|Phone|スマホ|手机
+부채|Fan|うちわ|扇子
+돋보기|Magnifier|虫めがね|放大镜
+막대사탕|Lollipop|ぺろぺろキャンディ|棒棒糖
+아이스크림|Ice cream|アイスクリーム|冰淇淋
+팝콘|Popcorn|ポップコーン|爆米花
+책|Book|本|书
+편지|Letter|手紙|信
+클립보드|Clipboard|クリップボード|文件夹板
+서류가방|Briefcase|書類かばん|公文包
+구급상자|First aid|救急箱|急救箱
+주사기|Syringe|注射器|注射器
+물약|Potion|ポーション|药水
+검|Sword|剣|剑
+등불|Lantern|ランタン|灯笼
+양산|Parasol|日傘|阳伞
+메가폰|Megaphone|メガホン|扩音器
+트로피|Trophy|トロフィー|奖杯
+라켓|Racket|ラケット|球拍
+축구공|Soccer ball|サッカーボール|足球
+농구공|Basketball|バスケットボール|篮球
+응원 수술|Pom-poms|ポンポン|啦啦球
+문어|Octopus|タコ|章鱼
+화난 문어|Angry octopus|怒ったタコ|生气的章鱼
+슬픈 문어|Sad octopus|悲しいタコ|难过的章鱼
+뱀|Snake|ヘビ|蛇
+두개골|Skull|ドクロ|骷髅头
+서예붓|Brush|書道筆|毛笔
+도시락|Lunch box|お弁当|便当
+토끼 귀|Bunny ears|うさ耳|兔耳
+고양이 귀|Cat ears|ねこ耳|猫耳
+악마 뿔|Devil horns|悪魔の角|恶魔角
+천사 링|Halo|天使の輪|天使光环
+하트 띠|Heart band|ハートカチューシャ|爱心发箍
+고깔모자|Party hat|パーティー帽|派对帽
+새싹|Sprout|芽|小嫩芽
+산타 모자|Santa hat|サンタ帽|圣诞帽
+하트 안경|Heart glasses|ハートメガネ|爱心眼镜
+별 안경|Star glasses|星メガネ|星星眼镜
+선글라스|Sunglasses|サングラス|墨镜
+도트 안경|Pixel shades|ドットサングラス|像素墨镜
+웨딩|Wedding|ウェディング|婚礼
+판타지|Fantasy|ファンタジー|奇幻
+스포츠|Sports|スポーツ|运动
+직업|Jobs|お仕事|职业
+하이틴|High teen|ハイティーン|美式学院
+전통의상|Traditional|伝統衣装|传统服饰
+일상복|Everyday|ふだん着|日常
+조끼|Vest|ベスト|背心
+멜빵|Overalls|サロペット|背带装
+파자마|Pajamas|パジャマ|睡衣
+홈웨어|Homewear|部屋着|家居服
+교복|Uniform|制服|制服
+재킷 치마|Jacket skirt|ジャケットスカート|外套裙装
+세라 하복|Summer sailor|夏セーラー|夏季水手服
+세라 니트|Sailor knit|セーラーニット|水手毛衣
+세라 남색|Navy sailor|紺セーラー|藏青水手服
+세라 동복|Winter sailor|冬セーラー|冬季水手服
+교복 치마|Uniform skirt|制服スカート|制服裙
+셔츠 치마|Shirt skirt|シャツスカート|衬衫裙装
+갸루|Gyaru|ギャル|辣妹
+불량|Rebel|ヤンキー|不良风
+포멀|Formal|フォーマル|正装
+정장|Suit|スーツ|西装
+스커트|Skirt|スカート|裙装
+베스트|Vest|ベスト|马甲
+숄 드레스|Shawl dress|ショールドレス|披肩礼服
+크리스마스|Christmas|クリスマス|圣诞节
+산타 망토|Santa cape|サンタマント|圣诞斗篷
+엘프|Elf|エルフ|精灵
+프레피|Preppy|プレッピー|学院风
+큐트|Cute|キュート|可爱
+시크|Chic|シック|高冷
+스테이지|Stage|ステージ|舞台
+테크웨어|Techwear|テックウェア|机能风
+퍼|Fur|ファー|皮草
+데빌|Devil|デビル|恶魔
+의사|Doctor|医者|医生
+환자|Patient|患者|病人
+경찰|Police|警察官|警察
+소방관|Firefighter|消防士|消防员
+파일럿|Pilot|パイロット|飞行员
+해군|Navy|海軍|海军
+군인|Soldier|軍人|军人
+장교|Officer|将校|军官
+특수부대|Special ops|特殊部隊|特种部队
+탐정|Detective|探偵|侦探
+기자|Reporter|記者|记者
+연구원|Researcher|研究員|研究员
+죄수 주황|Orange inmate|オレンジ囚人服|橙色囚服
+죄수복|Inmate|囚人服|囚服
+유카타|Yukata|浴衣|浴衣
+한푸 도포|Hanfu robe|漢服ローブ|汉服长袍
+블랙|Black|ブラック|黑色
+턱시도|Tuxedo|タキシード|燕尾礼服
+흰 턱시도|White tuxedo|白タキシード|白色礼服
+해적|Pirate|海賊|海盗
+기사|Knight|騎士|骑士
+왕자|Prince|王子|王子
+흑마법사|Warlock|黒魔法使い|黑魔法师
+스팀펑크|Steampunk|スチームパンク|蒸汽朋克
+사이버|Cyber|サイバー|赛博
+수녀|Nun|シスター|修女
+신관|Priest|神官|神官
+마왕|Demon king|魔王|魔王
+연금술사|Alchemist|錬金術師|炼金术师
+축구|Soccer|サッカー|足球
+농구|Basketball|バスケ|篮球
+야구|Baseball|野球|棒球
+테니스|Tennis|テニス|网球
+치어리더|Cheerleader|チアリーダー|啦啦队
+발레|Ballet|バレエ|芭蕾
+스타디움|Varsity|スタジアム|棒球风
+데님|Denim|デニム|牛仔
+스케이터|Skater|スケーター|滑板风
+고딕과 로리타|Gothic & Lolita|ゴシック＆ロリータ|哥特与洛丽塔
+고딕|Gothic|ゴシック|哥特
+펑크|Punk|パンク|朋克
+하프 고딕|Half gothic|ハーフゴシック|半哥特
+프릴 고딕|Frill gothic|フリルゴシック|荷叶边哥特
+뱀파이어|Vampire|ヴァンパイア|吸血鬼
+메이드와 집사|Maid & butler|メイドと執事|女仆与管家
+하우스|House|ハウス|家政
+빅토리안|Victorian|ヴィクトリアン|维多利亚
+집사|Butler|執事|管家
+집사 조끼|Butler vest|執事ベスト|管家马甲
+웨이터|Waiter|ウェイター|服务生
+로우 진|Low-rise|ローライズ|低腰裤
+스포티|Sporty|スポーティ|运动风
+스트랩|Strap|ストラップ|绑带
+병약|Frail|病みかわ|病弱系
+언더|Underground|アングラ|地下系
+핑크 저지|Pink jersey|ピンクジャージ|粉色运动衣
+블루 저지|Blue jersey|ブルージャージ|蓝色运动衣
+블랙 저지|Black jersey|ブラックジャージ|黑色运动衣
+웃음|Smile|笑顔|微笑
+눈 감기|Eyes shut|目を閉じる|闭眼
+놀람|Surprised|びっくり|惊讶
+질끈|Squeeze|ぎゅっ|紧闭双眼
+윙크|Wink|ウインク|眨眼
+시무룩|Glum|しょんぼり|闷闷不乐
+화남|Angry|怒り|生气
+울음|Crying|泣き|哭泣
+손 흔들기|Wave|手をふる|挥手
+만세|Hooray|ばんざい|举双手
+꽃받침|Flower face|ほおづえ|托腮
+볼 콕|Cheek poke|ほっぺつん|戳脸颊
+브이|Peace|ピース|剪刀手
+갸루피스|Gyaru peace|ギャルピース|辣妹剪刀手
+꼭 안기|Hug|ぎゅっとハグ|抱紧紧
+갸웃|Head tilt|首かしげ|歪头
+기대기|Lean|寄りかかる|依靠
+점프|Jump|ジャンプ|跳跃
+볼 주먹|Cheek fists|ぶりっ子|双拳托脸
+입 가리기|Cover mouth|口をかくす|捂嘴
+냥펀치|Cat punch|ねこパンチ|猫猫拳
+볼 맞대기|Cheek to cheek|ほっぺくっつけ|贴贴脸
+인사|Bow|おじぎ|鞠躬
+앉기|Sit|すわる|坐下
+한 발 들기|Leg up|片足上げ|抬一只脚
+올려다보기|Look up|見上げる|抬头看
+빼꼼|Peek|ひょっこり|探头
+달리기|Run|走る|奔跑
+옆모습|Side view|横向き|侧面
+뒤돌기|Turn around|うしろ向き|转身
+둠칫둠칫|Bop bop|ノリノリ|摇摆摇摆
+살랑살랑|Sway|ゆらゆら|轻轻摇晃
+만세춤|Hooray dance|ばんざいダンス|举手舞
+콩콩 점프|Hop hop|ぴょんぴょん|蹦蹦跳跳
+뒤뚱뒤뚱|Waddle|よちよち|摇摇摆摆
+빙글빙글|Spin|くるくる|转圈圈
+눈물점|Tear mole|泣きぼくろ|泪痣
+주근깨|Freckles|そばかす|雀斑
+홍조|Blush|チーク|腮红
+얼굴 그늘|Face shade|顔の影|脸部阴影
+흉터|Scar|傷あと|伤疤
+세로 흉터|Vertical scar|縦の傷あと|竖向伤疤
+십자 흉터|Cross scar|十字の傷あと|十字伤疤
+꿰맨 자국|Stitches|縫い目|缝线
+눈물|Tears|涙|眼泪
+달|Moon|月|月亮
+번개|Lightning|いなずま|闪电
+꽃|Flower|花|花朵
+발바닥|Paw print|肉球|爪印
+눈꽃|Snowflake|雪の結晶|雪花
+바코드|Barcode|バーコード|条形码
+덩굴 문신|Vine tattoo|つるタトゥー|藤蔓纹身
+흰색|White|白|白色
+연회색|Light gray|ライトグレー|浅灰
+크림|Cream|クリーム|奶油色
+베이지|Beige|ベージュ|米色
+주황|Orange|オレンジ|橙色
+연갈색|Light brown|薄茶|浅棕
+진갈색|Dark brown|こげ茶|深棕
+검정|Black|黒|黑色
+민트|Mint|ミント|薄荷绿
+노랑|Yellow|黄色|黄色
+코랄|Coral|コーラル|珊瑚色
+남색|Navy|紺|藏青
+버건디|Burgundy|バーガンディ|酒红
+목|Neck|首|颈部
+몸|Body|体|身体
+후드|Hoods|フード|连帽
